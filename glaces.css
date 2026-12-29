@@ -1,0 +1,18 @@
+.glaces{max-width:530px;margin:20px auto;color:#142632}
+.glaces h3{font:30px Revue,Georgia;margin:0 0 8px;letter-spacing:-.03em}
+.glaces .context{margin-bottom:15px}
+.ticket,.price{display:flex;align-items:center;gap:10px;padding:10px 0}
+.ticket{justify-content:center;gap:4%;font:24px Revue,Georgia}
+.ticket svg{width:12%;max-width:45px}
+.ticket span{width:72px}
+.price{border-bottom:1px solid #c8c3b9;font:18px/1.3 Georgia}
+.price span:first-child{flex:1}
+.price input,.price select{background:white;border:1px solid #9a9990;border-radius:0;padding:8px 4px;width:78px;text-align:center;font:18px Arial;color:inherit}
+.price input[aria-invalid=true]{border-bottom:3px solid var(--red)}
+.glaces .check,.explain button{font:16px Arial;color:white;background:#142632;padding:11px 20px;margin-top:16px}
+.explain:not(:empty){border-left:2px solid var(--red);padding-left:14px;margin-top:18px}
+.explain p{margin:0 0 12px}.explain button{background:var(--red)}
+.rate{display:block;margin:12px 0}.rate input{display:block;width:100%;margin:0;accent-color:var(--red);height:34px}
+.compare{font-weight:bold;font-variant-numeric:tabular-nums}
+@media(max-width:540px){.tabs:has(button:nth-child(3)){gap:10px;justify-content:space-between}.tabs button{font-size:14px}.price{font-size:16px;gap:6px}.glaces h3{font-size:26px}}
+dialog:has(.glaces) .inside{max-width:610px;margin:auto}dialog:has(.glaces) .inside:has(#play[hidden]){max-width:none}.glaces input{font-variant-numeric:tabular-nums}
