@@ -173,7 +173,18 @@ function cross(){
  hint((id===10?'Écrivez Œ en deux cases, O puis E. ':'')+'Choisissez une définition, puis écrivez dans la grille. Touchez deux fois une intersection pour changer de sens.')
  const b=grid(11,410),cells={},items=[],nums=[...new Set(d.map(x=>x[2][0]))].sort((a,b)=>a-b),links=[]
  let current=d[0]
- const clue=el(box,'p','current')
+ const navigatorRow=el(box,'div','clueNav')
+ function stepClue(direction){
+  const next=links[(links.findIndex(pair=>pair[1]===current)+direction+links.length)%links.length][1]
+  choose(next)
+  cells[next[2][0]].focus({preventScroll:true})
+ }
+ const prev=btn(navigatorRow,'←',()=>stepClue(-1))
+ prev.setAttribute('aria-label','Définition précédente')
+ const clue=el(navigatorRow,'p','current')
+ clue.setAttribute('aria-live','polite')
+ const next=btn(navigatorRow,'→',()=>stepClue(1))
+ next.setAttribute('aria-label','Définition suivante')
  function choose(row){
   current=row;clue.textContent=caption(row)
   for(let i in cells)cells[i].classList.toggle('tint',row[2].includes(+i))
@@ -192,7 +203,16 @@ function cross(){
    x.onclick=()=>x.select()
    function advance(k){cells[current[2][current[2].indexOf(i)+k]]?.focus({preventScroll:true})}
    x.oninput=()=>{x.value=norm(x.value).slice(0,1);s[i]=x.value;if(x.value)advance(1)}
-   x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value)advance(-1)}
+   x.onkeydown=e=>{
+    if(e.key==='Backspace'&&!x.value)advance(-1)
+    if(e.key==='Enter'){e.preventDefault();stepClue(e.shiftKey?-1:1)}
+    const offset={ArrowLeft:-1,ArrowRight:1,ArrowUp:-11,ArrowDown:11}[e.key]
+    if(offset){
+     e.preventDefault()
+     const target=possible.find(r=>r[2].includes(i+offset))
+     if(target){choose(target);cells[i+offset].focus({preventScroll:true})}
+    }
+   }
   })
  }
  let cols=el(box,'div','cols')
