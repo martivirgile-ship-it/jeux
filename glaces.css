@@ -16,3 +16,9 @@
 .compare{font-weight:bold;font-variant-numeric:tabular-nums}
 @media(max-width:540px){.tabs:has(button:nth-child(3)){gap:10px;justify-content:space-between}.tabs button{font-size:14px}.price{font-size:16px;gap:6px}.glaces h3{font-size:26px}}
 dialog:has(.glaces) .inside{max-width:610px;margin:auto}dialog:has(.glaces) .inside:has(#play[hidden]){max-width:none}.glaces input{font-variant-numeric:tabular-nums}
+.glaces>strong{display:block;margin:18px 0 2px}
+.bet,.votes{display:flex;align-items:center;gap:12px}
+.votes{margin:10px 0;gap:6px;flex-wrap:wrap}
+.votes button{padding:9px 13px;border:1px solid #142632;font-size:15px}
+.votes [aria-pressed=true]{color:white;background:#142632;text-decoration:underline;text-underline-offset:4px}
+.explain .votes button[aria-pressed=false]{background:transparent;color:#142632}.explain .votes button{margin-top:0}.price input[aria-invalid=true]{outline:1px solid var(--red)}

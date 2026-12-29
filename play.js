@@ -24,7 +24,7 @@ function render(){
  play.replaceChildren()
  const labels=id===9?['1. Les prix','2. Les promos','3. Le partage']:id===4?['Symboles','Cinéma','Chiffres']:id===3?['Le voilier','Mots fléchés']:[]
  if(labels.length){let bar=el(play,'div','tabs');labels.forEach((v,i)=>btn(bar,v,()=>{memory['tab'+id]=tab=i;render();save()}).setAttribute('aria-pressed',i===tab))}
- let k=id+'-'+tab;s=memory[k]??={}
+ let k=(id===9?'glaces2':id)+'-'+tab;s=memory[k]??={}
  box=el(play,'div');let actions=el(play,'div','actions')
  status=el(actions,'output');status.setAttribute('aria-live','polite')
  let clear=btn(actions,'Recommencer',()=>{if(clear.textContent==='Tout effacer ?'){delete memory[k];save();render()}else{clear.textContent='Tout effacer ?';setTimeout(()=>clear.textContent='Recommencer',3000)}})
@@ -209,20 +209,20 @@ function glaces(){
  const page=el(box,'form','glaces'), fields=[]
  const money=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'
  const note=text=>el(page,'div','context',text)
- const line=(label,key,cents,tip)=>{
+ const line=(label,key,cents,tip,unit='€')=>{
   const row=el(page,'label','price')
   el(row,'span','',label)
   const field=el(row,'input')
   field.inputMode='decimal';field.autocomplete='off';field.maxLength=6
   field.value=s[key]||'';field.placeholder='…'
   field.oninput=()=>{s[key]=field.value;refresh()}
-  el(row,'span','','€')
+  el(row,'span','',unit)
   fields.push({field,cents,tip})
  }
  const icon=pot=>'<svg aria-hidden="true" viewBox="0 0 42 54">'+(pot?
  '<g stroke="#19262c" stroke-width="1.5"><circle cx="13" cy="24" r="10" fill="#ffcb57"/><circle cx="29" cy="24" r="10" fill="white"/><circle cx="21" cy="14" r="10" fill="#bd321f"/><path fill="white" d="M3 26h36l-5 21H8Z"/></g><path fill="#bd321f" d="M9 27h6l1 19h-4zm10 0h5v19h-5zm9 0h6l-4 19h-4z"/>':
  '<path d="M9 20h24L21 51z" fill="#ffcb57" stroke="#142632" stroke-width="1.5"/><path d="M12 27l15 7m-12-2 12 6m3-11-15 7m12-2-10 6" fill="none" stroke="#142632"/><path d="M7 20C6-2 36-2 35 20Q38 27 27 24Q22 28 16 24Q4 28 7 20Z" fill="#bd321f" stroke="#142632" stroke-width="1.5"/><path d="M12 15l4-5" stroke="white" stroke-width="2"/>')+'</svg>'
- el(page,'h3','',['Le prix a fondu','La promo de trop','On se rembourse ?'][tab])
+ el(page,'h3','',['Le prix a fondu','La promo de trop','Et si on n’a pas bu ?'][tab])
  let choice
  if(tab===0){
   note('Le soleil a effacé les tarifs. Retrouvez le prix de chaque dessert à partir des deux tickets.')
@@ -233,8 +233,18 @@ function glaces(){
   }
   line('Un cornet','cornet',300,'Si vous remplacez un cornet par une coupe, le total augmente de 1 €. Retirez cet euro du premier ticket.')
   line('Une coupe','coupe',400,'Une coupe coûte un euro de plus qu’un cornet.')
+  line('Avec 20 € pour six desserts, hors promo, combien de coupes au maximum ?','max',200,'Commencez par six cornets. Combien reste-t-il pour les remplacer par des coupes ?','')
  }else if(tab===1){
-  note('Six cornets à 3 € pièce. Une seule offre au choix. Combien payez-vous dans chaque cas ?')
+  note('Six cornets à 3 € pièce. Une seule offre au choix. Avant de calculer, pariez sur la moins chère.')
+  const bet=el(page,'div','bet')
+  function poll(key,labels){
+   let bar=el(bet,'div','votes')
+   for(let label of labels){
+    const option=btn(bar,label,()=>{s[key]=label;save();for(let x of bar.children)x.setAttribute('aria-pressed',x===option)})
+    option.type='button';option.setAttribute('aria-pressed',s[key]===label)
+   }
+  }
+  el(bet,'span','','Votre pari');poll('guess',['A','B','C'])
   line('A. Le troisième cornet de chaque lot de trois est offert.','a',1200,'Deux lots de trois, donc deux cornets gratuits.')
   line('B. 30 % de réduction sur le total.','b',1260,'Une remise de 30 % vous laisse 70 % du prix à payer.')
   line('C. 25 % de réduction, puis 10 % sur le prix réduit.','c',1215,'Après la première remise, il reste 13,50 €. Calculez la seconde sur ce montant.')
@@ -242,10 +252,13 @@ function glaces(){
   for(let v of ['','A','B','C'])choice.add(new Option(v||'…',v))
   choice.value=s.choice||'';choice.onchange=()=>{s.choice=choice.value;refresh()}
  }else{
-  note('Lou a avancé 36 € de pédalo, Sam 15 € de boissons et Kim 12 € de glaces. Les trois couples partagent à parts égales.')
-  line('Part de chaque couple','part',2100,'Additionnez les trois dépenses avant de diviser par trois couples.')
+  note('Lou a avancé 36 € de pédalo, Sam 15 € de boissons et Kim 12 € de glaces. Le couple de Kim n’a rien bu. Testez les deux accords.')
+  el(page,'strong','','Tout à trois')
   line('Sam verse à Lou','sam',600,'Déduisez les 15 € déjà réglés par Sam de sa part.')
   line('Kim verse à Lou','kim',900,'Kim a déjà payé les glaces. Combien manque-t-il pour atteindre une part ?')
+  el(page,'strong','','Seuls Lou et Sam partagent les boissons')
+  line('Sam verse à Lou','sam2',850,'Sam doit un tiers du pédalo et des glaces, plus la moitié des boissons. Il a déjà avancé 15 €.')
+  line('Kim verse à Lou','kim2',400,'Kim doit un tiers des 48 € de pédalo et de glaces. Son couple a déjà payé 12 €.')
  }
  const check=el(page,'button','check','Vérifier'),ex=el(page,'div','explain')
  ex.setAttribute('aria-live','polite')
@@ -273,8 +286,20 @@ function glaces(){
   }
   if(choice&&choice.value!=='A'){choice.focus();ex.textContent='Vos montants sont justes. Sélectionnez le prix le plus bas.';return}
   s.done=true;save()
-  el(ex,'p','',['Exact ! Une coupe coûte 1 € de plus. Le premier ticket vaut donc trois cornets plus 1 €.','Bien vu ! Deux remises de 25 % puis 10 % économisent 32,5 % du prix initial. L’offre A gagne de 15 centimes.','Les comptes sont bons. Lou récupère 15 € et chaque couple a dépensé 21 €.'][tab])
+  el(ex,'p','',['Exact ! Les six cornets coûtent 18 €. Chaque coupe à la place d’un cornet ajoute 1 €. Deux coupes et quatre cornets épuisent les 20 €.',''+(s.guess?(s.guess==='A'?'Pari gagné ! ':'Vous aviez parié sur '+s.guess+'. '):'')+'Deux remises de 25 % puis 10 % économisent 32,5 % du prix initial. L’offre A gagne de 15 centimes.','À parts égales, chacun paie 21 €. En partageant les boissons à deux, Kim paie 16 € et les autres 23,50 € chacun.'][tab])
   if(tab===1)bonus()
+  if(tab===2){
+   el(ex,'strong','','Et si Kim n’avait pas fait de pédalo ?')
+   el(ex,'div','','Toujours sans boissons pour Kim. Choisissez une règle et comparez la dépense finale de chaque couple.')
+   const menu=el(ex,'div','votes'),result=el(ex,'div','compare')
+   function split(j){
+    s.split=j;save()
+    Array.from(menu.children).forEach((x,i)=>x.setAttribute('aria-pressed',j===i))
+    result.textContent=j?'Lou et Sam : 29,50 € chacun. Kim : 4 €.':'Lou et Sam : 23,50 € chacun. Kim : 16 €.'
+   }
+   for(let [j,v] of ['Pédalo à trois','Pédalo à deux'].entries())btn(menu,v,()=>split(j)).type='button'
+   split(s.split||0)
+  }
   if(e)ex.scrollIntoView({block:'nearest'});const next=btn(ex,tab===2?'Revoir les trois solutions':'Jeu suivant →',()=>{if(tab===2)return reveal(true);memory.tab9=++tab;save();render();modal.scrollTop=0;box.querySelector('input').focus({preventScroll:true})})
   next.type='button'
  }
