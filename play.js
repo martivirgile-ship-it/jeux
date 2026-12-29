@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s), modal=$('dialog'),play=$('#play'),mode=$('#mode'),pic=$('#solution')
+const $=s=>document.querySelector(s), modal=document.documentElement,play=$('#play'),mode=$('#mode'),pic=$('#solution')
 const norm=s=>s.toUpperCase().replaceAll('Œ','OE').normalize('NFD').replace(/[^A-Z0-9]/g,'')
 const el=(parent,tag,cls='',txt='')=>{let x=document.createElement(tag);x.className=cls;x.textContent=txt;parent.append(x);return x}
 const btn=(p,label,fn)=>{let b=el(p,'button','',label);b.onclick=fn;return b}
@@ -11,15 +11,15 @@ function grid(n,w){let x=el(box,'div','board');x.style.setProperty('--n',n);x.st
 function pos(x,i,n){x.style.gridArea=(1+Math.floor(i/n))+' / '+(i%n+1)}
 function hint(t){el(box,'div','hint',t)}
 function reveal(on){pic.hidden=!on;play.hidden=on;mode.textContent=on?'Revenir au jeu':'Voir le corrigé';modal.scrollTop=0}
-document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
+function startGame(b){
  id=Number(b.dataset.id);d=games[id];tab=memory['tab'+id]||0
  $('#pdf').href=b.dataset.pdf;$('#titre').textContent=b.querySelector('.title').textContent
- modal.querySelector('p').textContent=b.dataset.note;pic.src=id+'-1.png';pic.alt='Corrigé de '+$('#titre').textContent
- reveal(false);render();modal.showModal();modal.scrollTop=0
-})
+ $('.inside>p').textContent=b.dataset.note;pic.src=id+'-1.png';pic.alt='Corrigé de '+$('#titre').textContent
+ reveal(false);render();modal.scrollTop=0
+}
 mode.onclick=()=>reveal(pic.hidden)
-$('#close').onclick=()=>modal.close()
-modal.onclick=e=>{if(e.target===modal)modal.close()}
+
+
 function render(){
  play.replaceChildren()
  const labels=id===9?['1. Les prix','2. Les promos','3. Le partage']:id===4?['Symboles','Cinéma','Chiffres']:id===3?['Le voilier','Mots fléchés']:[]
@@ -28,11 +28,11 @@ function render(){
  box=el(play,'div');let actions=el(play,'div','actions')
  status=el(actions,'output');status.setAttribute('aria-live','polite')
  let clear=btn(actions,'Recommencer',()=>{if(clear.textContent==='Tout effacer ?'){delete memory[k];save();render()}else{clear.textContent='Tout effacer ?';setTimeout(()=>clear.textContent='Recommencer',3000)}})
- if([0,1,7].includes(id)||id===3&&!tab)search()
+ if([0,1,7,11].includes(id)||id===3&&!tab)search()
  else if(id===2)maze()
  else if(id===4)sudoku()
  else if(id===6)dates()
- else if(id===8)cross()
+ else if(id===8||id===10)cross()
  else if(id===9)glaces()
  else clues()
 }
@@ -56,7 +56,7 @@ function search(){
  const count=el(box,'div','count')
  let first=null,second=false
  Object.entries(d.grid).forEach(([i,l])=>{let x=btn(b,l,()=>{});cells[i]=x;x.dataset.i=i;pos(x,i,n);x.onclick=e=>{if(!e.detail){begin(+i);end(+i)}}})
- let tags=words.map(w=>el(list,'span','',w.replace('OE','Œ')))
+ let tags=words.map(w=>el(list,'span','',id===11&&w==='ARRIVEE'?'ARRIVÉE':w.replace('OE','Œ')))
  function paint(last){
   let used=new Set(found.flatMap(w=>d.words[w])),done=found.length===words.length
   for(let i in cells)cells[i].className=used.has(+i)?'found':done?'picked':''
@@ -152,7 +152,7 @@ function field(parent,key,name){
 }
 function clues(){
  hint('Complétez les lignes sans accents. Lisez les cases teintées de haut en bas.')
- let groups=id===5?[d]:d.groups.map(g=>g.map(([a,c])=>[a,a.length-4,c])),items=[]
+ let groups=id===5||id===12?[d]:d.groups.map(g=>g.map(([a,c])=>[a,a.length-4,c])),items=[]
  groups.forEach((g,k)=>{
   let section=el(box,'div','definitions')
   g.forEach(([w,j,c],i)=>{
@@ -167,10 +167,10 @@ function clues(){
    })
   })
  })
- verify(items,id===5?'Tony Ferret.':'Étang et voile.')
+ verify(items,id===12?'Le mot caché est CHAPITRE.':id===5?'Tony Ferret.':'Étang et voile.')
 }
 function cross(){
- hint('Choisissez une définition, puis écrivez dans la grille. Touchez deux fois une intersection pour changer de sens.')
+ hint((id===10?'Écrivez Œ en deux cases, O puis E. ':'')+'Choisissez une définition, puis écrivez dans la grille. Touchez deux fois une intersection pour changer de sens.')
  const b=grid(11,410),cells={},items=[],nums=[...new Set(d.map(x=>x[2][0]))].sort((a,b)=>a-b),links=[]
  let current=d[0]
  const clue=el(box,'p','current')
