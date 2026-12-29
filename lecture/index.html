@@ -1,19 +1,17 @@
 <!doctype html>
-<html lang="fr"><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>À livre ouvert · Virgile Marti</title><meta name="description" content="Huit définitions sur le monde du livre. Un neuvième mot se lit en colonne."><link rel="stylesheet" href="style.css?v=7"><link rel="stylesheet" href="play.css?v=2"><link rel="stylesheet" href="glaces.css?v=3"><link rel="icon" type="image/png" sizes="32x32" href="icon32.png"><link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg"><link rel="apple-touch-icon" href="icon180.png"><meta name="theme-color" content="#fcfbf7"></head>
-<body id="haut"><header><a class="brand" href="./"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><path fill="none" stroke="currentColor" d="M.6.6h28.8v28.8H.6zM10 .6v29M20 .6v29M0 10h30M0 20h30"/><path d="M0 0h10v10H0zm10 10h10v10H10zm10 10h10v10H20z"/><path fill="#c62c1c" d="M10 10h10v10H10z"/></svg>Virgile Marti</a><nav><a aria-current="location" href="catalogue/">Les jeux</a><a href="redactions/">Sur mesure</a><a href="redactions/#auteur">À propos</a><a href="mailto:virgile.marti@outlook.fr">Écrire</a></nav></header>
+<html lang="fr"><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>À livre ouvert · Virgile Marti</title><meta name="description" content="Huit définitions sur le monde du livre. Un neuvième mot se lit en colonne."><link rel="stylesheet" href="style.css?v=52d80a7c35"><link rel="stylesheet" href="play.css?v=52d80a7c35"><link rel="stylesheet" href="glaces.css?v=52d80a7c35"><link rel="icon" type="image/png" sizes="32x32" href="icon32.png?v=52d80a7c35"><link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=52d80a7c35"><link rel="apple-touch-icon" href="icon180.png?v=52d80a7c35"><meta name="theme-color" content="#fcfbf7"><link rel="canonical" href="https://martivirgile-ship-it.github.io/jeux/lecture/"><meta name="site-version" content="52d80a7c35"></head>
+<body id="haut"><header><a class="brand" href="./?v=52d80a7c35"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><path fill="none" stroke="currentColor" d="M.6.6h28.8v28.8H.6zM10 .6v29M20 .6v29M0 10h30M0 20h30"/><path d="M0 0h10v10H0zm10 10h10v10H10zm10 10h10v10H20z"/><path fill="#c62c1c" d="M10 10h10v10H10z"/></svg>Virgile Marti</a><nav><a aria-current="location" href="catalogue/?v=52d80a7c35">Les jeux</a><a href="redactions/?v=52d80a7c35">Sur mesure</a><a href="a-propos/?v=52d80a7c35">À propos</a><a href="mailto:virgile.marti@outlook.fr">Écrire</a></nav></header>
 <main><section class="reader" data-id="12" data-pdf="lecture-Virgile-Marti.pdf" data-note="Huit définitions sur le monde du livre. Un neuvième mot se lit en colonne.">
- <div class="tools"><a id="back" href="catalogue/">← Catalogue</a><button id="mode">Voir le corrigé</button><a id="pdf" target="_blank" rel="noopener">PDF ↗</a><button id="share" aria-live="polite">Copier le lien</button></div>
+ <div class="tools"><a id="back" href="catalogue/?v=52d80a7c35">← Catalogue</a><button id="mode">Voir le corrigé</button><a id="pdf" target="_blank" rel="noopener">PDF ↗</a><button id="share" aria-live="polite">Copier le lien</button></div>
  <div class="inside"><div class="kind">Mot caché · Livres</div><h1 class="title" id="titre">À livre ouvert</h1><p>Huit définitions sur le monde du livre. Un neuvième mot se lit en colonne.</p><div id="play"></div><img id="solution" hidden alt=""></div>
- <div class="more"><a href="redactions/">Un jeu sur mesure ?</a><a href="glaces/">Qui paie les glaces ? →</a></div></section></main><footer>© Virgile Marti <a href="catalogue/">Catalogue</a><a href="redactions/">Sur mesure</a></footer><script src="games.js"></script><script src="editions.js"></script><script src="play.js?v=7"></script><script>
+ <div class="more"><a href="redactions/?v=52d80a7c35">Un jeu sur mesure ?</a><a href="glaces/?v=52d80a7c35">Qui paie les glaces ? →</a></div></section></main><footer>© Virgile Marti <a href="catalogue/?v=52d80a7c35">Catalogue</a><a href="redactions/?v=52d80a7c35">Sur mesure</a></footer><script src="games.js?v=52d80a7c35"></script><script src="editions.js?v=52d80a7c35"></script><script src="play.js?v=52d80a7c35"></script><script>
  startGame(document.querySelector('.reader'))
+ const selection=new URLSearchParams(location.search).get('selection')
+ const back=document.querySelector('#back')
+ if(selection&&/^[a-z]+$/.test(selection))back.hash=selection
  const share=document.querySelector('#share')
  share.onclick=async()=>{const url='https://martivirgile-ship-it.github.io/jeux/lecture/'
  try{await navigator.clipboard.writeText(url);share.textContent='Lien copié';setTimeout(()=>share.textContent='Copier le lien',1800)}
  catch{window.prompt('Copiez le lien',url)}}
- if(document.referrer.startsWith(new URL('catalogue/',document.baseURI).href))document.querySelector('#back').href=document.referrer
- const group=new URLSearchParams(location.search).get('selection')
- if(group&&/^[a-z]+$/.test(group))document.querySelector('#back').href='catalogue/#'+group
- if(document.referrer.startsWith(new URL('catalogue/',document.baseURI).href)&&history.length>1){
-  document.querySelector('#back').onclick=e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();history.back()}}
- }
+
  </script></body></html>

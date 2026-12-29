@@ -163,3 +163,12 @@ nav a{display:flex;align-items:center;min-height:44px;gap:4px}
 [data-layout=list] .gallery article>.print{padding:16px 0 16px 4px}
 .reader .clueNav .current{font-size:19px}
 }
+
+.bio{display:grid;grid-template-columns:55% 36%;justify-content:space-between;align-items:center;padding:clamp(44px,6vw,92px) 3%}
+.bio h1{font:italic clamp(48px,5vw,76px)/1 Revue,Georgia;margin:0 0 28px;letter-spacing:-.05em}
+.bio p{font:clamp(18px,1.55vw,22px)/1.5 Georgia;margin:0 0 20px;max-width:54ch}
+.bio p:first-of-type{font:clamp(23px,2.1vw,32px)/1.3 Georgia;letter-spacing:-.025em}
+.bio .contact,.bio .sample{font:16px/1.5 Arial;margin:0}
+.bio a{color:var(--red)}.bio a:hover{text-decoration:underline;text-underline-offset:4px}
+.bio img{width:100%;display:block;mix-blend-mode:multiply;margin-bottom:16px}
+@media(max-width:800px){.bio{display:block;padding:36px 0}.bio .sample{display:block;margin:34px 0 0;max-width:380px}.bio h1{margin-bottom:20px}}
