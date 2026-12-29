@@ -22,7 +22,7 @@ $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 function render(){
  play.replaceChildren()
- const labels=id===4?['Symboles','Cinéma','Chiffres']:id===3?['Le voilier','Mots fléchés']:[]
+ const labels=id===9?['1. Les prix','2. Les promos','3. Le partage']:id===4?['Symboles','Cinéma','Chiffres']:id===3?['Le voilier','Mots fléchés']:[]
  if(labels.length){let bar=el(play,'div','tabs');labels.forEach((v,i)=>btn(bar,v,()=>{memory['tab'+id]=tab=i;render();save()}).setAttribute('aria-pressed',i===tab))}
  let k=id+'-'+tab;s=memory[k]??={}
  box=el(play,'div');let actions=el(play,'div','actions')
@@ -33,6 +33,7 @@ function render(){
  else if(id===4)sudoku()
  else if(id===6)dates()
  else if(id===8)cross()
+ else if(id===9)glaces()
  else clues()
 }
 function drag(board,start,move,finish){
@@ -202,4 +203,81 @@ function cross(){
   }
  }
  choose(d[0]);verify(items,'Grille complète.')
+}
+
+function glaces(){
+ const page=el(box,'form','glaces'), fields=[]
+ const money=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'
+ const note=text=>el(page,'div','context',text)
+ const line=(label,key,cents,tip)=>{
+  const row=el(page,'label','price')
+  el(row,'span','',label)
+  const field=el(row,'input')
+  field.inputMode='decimal';field.autocomplete='off';field.maxLength=6
+  field.value=s[key]||'';field.placeholder='…'
+  field.oninput=()=>{s[key]=field.value;refresh()}
+  el(row,'span','','€')
+  fields.push({field,cents,tip})
+ }
+ const icon=pot=>'<svg aria-hidden="true" viewBox="0 0 42 54">'+(pot?
+ '<g stroke="#19262c" stroke-width="1.5"><circle cx="13" cy="24" r="10" fill="#ffcb57"/><circle cx="29" cy="24" r="10" fill="white"/><circle cx="21" cy="14" r="10" fill="#bd321f"/><path fill="white" d="M3 26h36l-5 21H8Z"/></g><path fill="#bd321f" d="M9 27h6l1 19h-4zm10 0h5v19h-5zm9 0h6l-4 19h-4z"/>':
+ '<path d="M9 20h24L21 51z" fill="#ffcb57" stroke="#142632" stroke-width="1.5"/><path d="M12 27l15 7m-12-2 12 6m3-11-15 7m12-2-10 6" fill="none" stroke="#142632"/><path d="M7 20C6-2 36-2 35 20Q38 27 27 24Q22 28 16 24Q4 28 7 20Z" fill="#bd321f" stroke="#142632" stroke-width="1.5"/><path d="M12 15l4-5" stroke="white" stroke-width="2"/>')+'</svg>'
+ el(page,'h3','',['Le prix a fondu','La promo de trop','On se rembourse ?'][tab])
+ let choice
+ if(tab===0){
+  note('Le soleil a effacé les tarifs. Retrouvez le prix de chaque dessert à partir des deux tickets.')
+  for(let j of [0,1]){
+   const row=el(page,'div','ticket')
+   row.setAttribute('role','img');row.setAttribute('aria-label',j?'Un cornet et deux coupes coûtent 11 euros':'Deux cornets et une coupe coûtent 10 euros')
+   row.innerHTML=icon(false)+' + '+icon(j)+' + '+icon(true)+' <span>= '+(10+j)+' €</span>'
+  }
+  line('Un cornet','cornet',300,'Si vous remplacez un cornet par une coupe, le total augmente de 1 €. Retirez cet euro du premier ticket.')
+  line('Une coupe','coupe',400,'Une coupe coûte un euro de plus qu’un cornet.')
+ }else if(tab===1){
+  note('Six cornets à 3 € pièce. Une seule offre au choix. Combien payez-vous dans chaque cas ?')
+  line('A. Le troisième cornet de chaque lot de trois est offert.','a',1200,'Deux lots de trois, donc deux cornets gratuits.')
+  line('B. 30 % de réduction sur le total.','b',1260,'Une remise de 30 % vous laisse 70 % du prix à payer.')
+  line('C. 25 % de réduction, puis 10 % sur le prix réduit.','c',1215,'Après la première remise, il reste 13,50 €. Calculez la seconde sur ce montant.')
+  const r=el(page,'label','price');el(r,'span','','Quelle offre choisissez-vous ?');choice=el(r,'select')
+  for(let v of ['','A','B','C'])choice.add(new Option(v||'…',v))
+  choice.value=s.choice||'';choice.onchange=()=>{s.choice=choice.value;refresh()}
+ }else{
+  note('Lou a avancé 36 € de pédalo, Sam 15 € de boissons et Kim 12 € de glaces. Les trois couples partagent à parts égales.')
+  line('Part de chaque couple','part',2100,'Additionnez les trois dépenses avant de diviser par trois couples.')
+  line('Sam verse à Lou','sam',600,'Déduisez les 15 € déjà réglés par Sam de sa part.')
+  line('Kim verse à Lou','kim',900,'Kim a déjà payé les glaces. Combien manque-t-il pour atteindre une part ?')
+ }
+ const check=el(page,'button','check','Vérifier'),ex=el(page,'div','explain')
+ ex.setAttribute('aria-live','polite')
+ function refresh(){ex.replaceChildren();fields.forEach(({field})=>field.removeAttribute('aria-invalid'));s.done=false;say('')}
+ function bonus(){
+  el(ex,'strong','','Et si la seconde remise passait à 12 % ?')
+  el(ex,'div','','Faites glisser le curseur pour battre les 12 € de l’offre A.')
+  const label=el(ex,'label','rate','Seconde remise '), value=el(label,'b'), slider=el(label,'input')
+  slider.type='range';slider.min=0;slider.max=20;slider.value=s.rate??10;slider.setAttribute('aria-label','Seconde remise en pourcentage')
+  const read=el(ex,'div','compare')
+  slider.oninput=()=>{
+   s.rate=+slider.value;value.textContent=s.rate+' %'
+   const c=Math.round(13.5*(100-s.rate))
+   read.textContent='Offre C à '+money(c/100)+' · '+money(Math.abs(c-1200)/100)+(c<1200?' de moins que A.':' de plus que A.')
+   save()
+  };slider.oninput()
+ }
+ function validate(e){
+  e?.preventDefault();ex.replaceChildren()
+  for(let {field,cents,tip} of fields){
+   let v=field.value.trim()
+   if(!/^\d+([.,]\d{1,2})?$/.test(v)||Math.round(Number(v.replace(',','.'))*100)!==cents){
+    field.setAttribute('aria-invalid','true');field.focus();ex.textContent=!v?'Complétez ce montant.':tip;return
+   }
+  }
+  if(choice&&choice.value!=='A'){choice.focus();ex.textContent='Vos montants sont justes. Sélectionnez le prix le plus bas.';return}
+  s.done=true;save()
+  el(ex,'p','',['Exact ! Une coupe coûte 1 € de plus. Le premier ticket vaut donc trois cornets plus 1 €.','Bien vu ! Deux remises de 25 % puis 10 % économisent 32,5 % du prix initial. L’offre A gagne de 15 centimes.','Les comptes sont bons. Lou récupère 15 € et chaque couple a dépensé 21 €.'][tab])
+  if(tab===1)bonus()
+  if(e)ex.scrollIntoView({block:'nearest'});const next=btn(ex,tab===2?'Revoir les trois solutions':'Jeu suivant →',()=>{if(tab===2)return reveal(true);memory.tab9=++tab;save();render();modal.scrollTop=0;box.querySelector('input').focus({preventScroll:true})})
+  next.type='button'
+ }
+ page.onsubmit=validate
+ if(s.done)validate()
 }
