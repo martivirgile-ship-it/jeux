@@ -6,7 +6,7 @@
 <section id="auteur"><h2>À propos</h2><div><p>Je pars d’un article, d’un lieu ou d’un détail qui mérite une seconde lecture.</p><p>Une restauration d’église à Èze m’a donné une grille en forme de voûte. Pour Cannes, j’ai choisi les six lettres toutes différentes de <i>cinéma</i> pour remplacer les chiffres d’un sudoku.</p><p>Les jeux présentés ici sont des propositions personnelles. Pour votre rubrique, je pars du sujet, de la place disponible et de l’âge des lecteurs. Je livre le jeu et son corrigé en PDF.</p><a href="mailto:virgile.marti@outlook.fr">virgile.marti@outlook.fr ↗</a></div></section></main>
 <footer>© Virgile Marti <a href="#haut">Haut de page ↑</a></footer>
 <dialog aria-labelledby="titre"><div class="tools"><button id="mode">Voir le corrigé</button><a id="pdf" target="_blank" rel="noopener">Ouvrir le PDF ↗</a><button id="close" aria-label="Fermer">×</button></div><div class="inside"><h2 id="titre"></h2><p></p><div id="play"></div><img id="solution" hidden alt=""></div></dialog>
-<script src="games.js"></script><script src="play.js?v=3"></script><script>
+<script src="games.js"></script><script src="play.js?v=4"></script><script>
  const button=document.querySelector('[data-id="3"]')
  button.click()
  document.querySelector('dialog').addEventListener('close',()=>{if(location.protocol!=='file:')history.replaceState(null,'',new URL('../',location.href));document.title='Virgile Marti · Jeux de presse'},{once:true})

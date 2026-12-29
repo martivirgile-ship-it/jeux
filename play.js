@@ -222,20 +222,20 @@ function glaces(){
  const icon=pot=>'<svg aria-hidden="true" viewBox="0 0 42 54">'+(pot?
  '<g stroke="#19262c" stroke-width="1.5"><circle cx="13" cy="24" r="10" fill="#ffcb57"/><circle cx="29" cy="24" r="10" fill="white"/><circle cx="21" cy="14" r="10" fill="#bd321f"/><path fill="white" d="M3 26h36l-5 21H8Z"/></g><path fill="#bd321f" d="M9 27h6l1 19h-4zm10 0h5v19h-5zm9 0h6l-4 19h-4z"/>':
  '<path d="M9 20h24L21 51z" fill="#ffcb57" stroke="#142632" stroke-width="1.5"/><path d="M12 27l15 7m-12-2 12 6m3-11-15 7m12-2-10 6" fill="none" stroke="#142632"/><path d="M7 20C6-2 36-2 35 20Q38 27 27 24Q22 28 16 24Q4 28 7 20Z" fill="#bd321f" stroke="#142632" stroke-width="1.5"/><path d="M12 15l4-5" stroke="white" stroke-width="2"/>')+'</svg>'
- el(page,'h3','',['Le prix a fondu','La promo de trop','Et si on n’a pas bu ?'][tab])
+ el(page,'h3','',['Le prix a fondu','Quelle promo choisir ?','Et si on n’a pas bu ?'][tab])
  let choice
  if(tab===0){
-  note('Le soleil a effacé les tarifs. Retrouvez le prix de chaque dessert à partir des deux tickets.')
+  note('Comparez les deux additions. Sur la deuxième, une coupe remplace un cornet. Retrouvez le prix de chaque dessert.')
   for(let j of [0,1]){
    const row=el(page,'div','ticket')
    row.setAttribute('role','img');row.setAttribute('aria-label',j?'Un cornet et deux coupes coûtent 11 euros':'Deux cornets et une coupe coûtent 10 euros')
    row.innerHTML=icon(false)+' + '+icon(j)+' + '+icon(true)+' <span>= '+(10+j)+' €</span>'
   }
-  line('Un cornet','cornet',300,'Si vous remplacez un cornet par une coupe, le total augmente de 1 €. Retirez cet euro du premier ticket.')
+  line('Un cornet','cornet',300,'Si vous remplacez un cornet par une coupe, le total augmente de 1 €. Retirez cet euro de la première addition, puis divisez par trois.')
   line('Une coupe','coupe',400,'Une coupe coûte un euro de plus qu’un cornet.')
-  line('Avec 20 € pour six desserts, hors promo, combien de coupes au maximum ?','max',200,'Commencez par six cornets. Combien reste-t-il pour les remplacer par des coupes ?','')
+  line('Avec 20 € pour six glaces sans promo, combien de coupes peut-on prendre au maximum ?','max',200,'Commencez par six cornets. Combien reste-t-il pour les remplacer par des coupes ?','')
  }else if(tab===1){
-  note('Six cornets à 3 € pièce. Une seule offre au choix. Avant de calculer, pariez sur la moins chère.')
+  note('Vous achetez six cornets à 3 €, soit 18 € avant remise. À première vue, quelle offre vous semble la moins chère ?')
   const bet=el(page,'div','bet')
   function poll(key,labels){
    let bar=el(bet,'div','votes')
@@ -245,18 +245,22 @@ function glaces(){
    }
   }
   el(bet,'span','','Votre pari');poll('guess',['A','B','C'])
-  line('A. Le troisième cornet de chaque lot de trois est offert.','a',1200,'Deux lots de trois, donc deux cornets gratuits.')
-  line('B. 30 % de réduction sur le total.','b',1260,'Une remise de 30 % vous laisse 70 % du prix à payer.')
-  line('C. 25 % de réduction, puis 10 % sur le prix réduit.','c',1215,'Après la première remise, il reste 13,50 €. Calculez la seconde sur ce montant.')
-  const r=el(page,'label','price');el(r,'span','','Quelle offre choisissez-vous ?');choice=el(r,'select')
+  note('Indiquez le prix des six cornets pour chaque offre. Vous pouvez aussi afficher les totaux et les comparer.')
+  line('A. Deux cornets offerts sur six. Vous en payez quatre à 3 €.','a',1200,'Deux lots de trois, donc deux cornets gratuits.')
+  line('B. 30 % de remise. Retirez 5,40 € du total de 18 €.','b',1260,'Soustrayez 5,40 € de 18 €.')
+  line('C. Après 25 % de remise, il reste 13,50 €. Retirez encore 10 % (1,35 €).','c',1215,'Retirez 1,35 € de 13,50 €.')
+  const help=el(page,'button','check','Afficher les trois totaux')
+  help.type='button'
+  help.onclick=()=>{for(const {field,cents} of fields){field.value=(cents/100).toFixed(2).replace('.',',');field.oninput()}save()}
+  const r=el(page,'label','price');el(r,'span','','Quelle offre coûte le moins cher ?');choice=el(r,'select')
   for(let v of ['','A','B','C'])choice.add(new Option(v||'…',v))
   choice.value=s.choice||'';choice.onchange=()=>{s.choice=choice.value;refresh()}
  }else{
-  note('Lou a avancé 36 € de pédalo, Sam 15 € de boissons et Kim 12 € de glaces. Le couple de Kim n’a rien bu. Testez les deux accords.')
-  el(page,'strong','','Tout à trois')
+  note('Trois couples ont passé la journée ensemble. Lou a payé le pédalo (36 €), Sam les boissons (15 €) et Kim les glaces (12 €). Le couple de Kim n’a rien bu. Dans chaque cas, combien Sam et Kim doivent-ils rembourser à Lou ?')
+  el(page,'strong','','1. Les trois couples partagent les 63 € à parts égales')
   line('Sam verse à Lou','sam',600,'Déduisez les 15 € déjà réglés par Sam de sa part.')
   line('Kim verse à Lou','kim',900,'Kim a déjà payé les glaces. Combien manque-t-il pour atteindre une part ?')
-  el(page,'strong','','Seuls Lou et Sam partagent les boissons')
+  el(page,'strong','','2. Même partage, sauf les boissons que Lou et Sam paient à deux')
   line('Sam verse à Lou','sam2',850,'Sam doit un tiers du pédalo et des glaces, plus la moitié des boissons. Il a déjà avancé 15 €.')
   line('Kim verse à Lou','kim2',400,'Kim doit un tiers des 48 € de pédalo et de glaces. Son couple a déjà payé 12 €.')
  }
@@ -265,7 +269,7 @@ function glaces(){
  function refresh(){ex.replaceChildren();fields.forEach(({field})=>field.removeAttribute('aria-invalid'));s.done=false;say('')}
  function bonus(){
   el(ex,'strong','','Et si la seconde remise passait à 12 % ?')
-  el(ex,'div','','Faites glisser le curseur pour battre les 12 € de l’offre A.')
+  el(ex,'div','','Déplacez le curseur de l’offre C. À partir de quel pourcentage passe-t-elle sous les 12 € de A ?')
   const label=el(ex,'label','rate','Seconde remise '), value=el(label,'b'), slider=el(label,'input')
   slider.type='range';slider.min=0;slider.max=20;slider.value=s.rate??10;slider.setAttribute('aria-label','Seconde remise en pourcentage')
   const read=el(ex,'div','compare')
@@ -286,10 +290,10 @@ function glaces(){
   }
   if(choice&&choice.value!=='A'){choice.focus();ex.textContent='Vos montants sont justes. Sélectionnez le prix le plus bas.';return}
   s.done=true;save()
-  el(ex,'p','',['Exact ! Les six cornets coûtent 18 €. Chaque coupe à la place d’un cornet ajoute 1 €. Deux coupes et quatre cornets épuisent les 20 €.',''+(s.guess?(s.guess==='A'?'Pari gagné ! ':'Vous aviez parié sur '+s.guess+'. '):'')+'Deux remises de 25 % puis 10 % économisent 32,5 % du prix initial. L’offre A gagne de 15 centimes.','À parts égales, chacun paie 21 €. En partageant les boissons à deux, Kim paie 16 € et les autres 23,50 € chacun.'][tab])
+  el(ex,'p','',['Exact ! Les six cornets coûtent 18 €. Chaque coupe à la place d’un cornet ajoute 1 €. Deux coupes et quatre cornets épuisent les 20 €.',''+(s.guess?(s.guess==='A'?'Pari gagné ! ':'Vous aviez parié sur '+s.guess+'. '):'')+'A coûte 12 €, soit 15 centimes de moins que C. Pourquoi ? Les 10 % de remise se calculent sur 13,50 € et non sur 18 €.','À parts égales, chacun paie 21 €. En partageant les boissons à deux, Kim paie 16 € et les autres 23,50 € chacun.'][tab])
   if(tab===1)bonus()
   if(tab===2){
-   el(ex,'strong','','Et si Kim n’avait pas fait de pédalo ?')
+   el(ex,'strong','','Et si le couple de Kim n’avait pas fait de pédalo ?')
    el(ex,'div','','Toujours sans boissons pour Kim. Choisissez une règle et comparez la dépense finale de chaque couple.')
    const menu=el(ex,'div','votes'),result=el(ex,'div','compare')
    function split(j){
