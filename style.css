@@ -225,3 +225,14 @@ nav a{display:flex;align-items:center;min-height:44px;gap:4px}
 #play,#solution{clear:both}
 @media(max-width:620px){.gravure{width:74px;margin:0 0 8px 12px}.reader .inside:has(.gravure) #titre{font-size:30px}}
 .gallery .art .gravure{float:none;margin:0;width:100%;height:100%;padding:3%}
+.gallery .art img[src^="detail2"][src*=".webp"]:not([src^="detail2."]){object-fit:contain;mix-blend-mode:multiply}
+.reader .inside .river{display:grid;grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:4%;margin-top:24px}
+.river img{position:sticky;top:24px;mix-blend-mode:multiply}
+.reader .river .instruction{margin:0 0 16px;font-size:17px;line-height:1.4}
+.river label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid #ccc6bc;line-height:1.36;font-size:16px}
+.river input{background:none;border:none;border-bottom:1px solid var(--etch);font:600 16px Georgia;letter-spacing:.07em;padding:9px 0;color:var(--etch);text-transform:uppercase;text-align:center;border-radius:0}
+.river small{display:block;text-align:right;font-size:12px;min-height:17px}
+.river [aria-invalid=true]+small{color:#913225}
+.river button{background:var(--etch);color:white;padding:11px 20px;font-size:16px}
+.river :focus-visible{outline:2px solid var(--etch);outline-offset:3px}
+@media(max-width:850px){.reader .inside .river{display:block;margin:10px auto;max-width:530px}.river img{position:static;margin:0 auto 15px;max-width:425px}.river label:has(input[maxlength]:not([maxlength="1"])){display:block}.river label div{width:fit-content}}
