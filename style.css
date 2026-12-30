@@ -224,3 +224,4 @@ nav a{display:flex;align-items:center;min-height:44px;gap:4px}
 .gravure{float:right;width:clamp(92px,12vw,138px);margin:0 0 16px 30px}
 #play,#solution{clear:both}
 @media(max-width:620px){.gravure{width:74px;margin:0 0 8px 12px}.reader .inside:has(.gravure) #titre{font-size:30px}}
+.gallery .art .gravure{float:none;margin:0;width:100%;height:100%;padding:3%}

@@ -28,8 +28,9 @@ function render(){
  box=el(play,'div');let actions=el(play,'div','actions')
  status=el(actions,'output');status.setAttribute('aria-live','polite')
  let clear=btn(actions,'Recommencer',()=>{if(clear.textContent==='Tout effacer ?'){delete memory[k];save();render()}else{clear.textContent='Tout effacer ?';setTimeout(()=>clear.textContent='Recommencer',3000)}})
- if([0,1,7,11].includes(id)||id===3&&!tab)search()
- else if(id===2)maze()
+ if([0,1,7,11,14].includes(id)||id===3&&!tab)search()
+ else if(id===2||id===15)maze()
+ else if(id===16)weekend()
  else if(id===4)sudoku()
  else if(id===6)dates()
  else if(id===8||id===10)cross()
@@ -85,26 +86,28 @@ function search(){
  paint()
 }
 function maze(){
+ const city=id===15,width=city?20:21,target=city?79:457,start=city?80:4,entrance=city?-1:-21
  hint('Partez du point rouge. Glissez, touchez un couloir ou utilisez les flèches. Revenez sur vos pas pour effacer.')
- let b=grid(21,490),nodes=[],path=s.route??=[4];b.classList.add('maze');b.tabIndex=0
- for(let i=0;i<462;i++){
+ let b=grid(width,490),nodes=[],path=s.route??=[start];b.classList.add('maze');b.tabIndex=0;b.setAttribute('aria-label','Labyrinthe, déplacement avec les flèches')
+ const size=Object.keys(d.graph).length;for(let i=0;i<size;i++){
   let x=el(b,'div','',d.letters[i]||'');nodes.push(x);x.dataset.i=i
-  for(let [side,k] of [['Top',-21],['Right',1],['Bottom',21],['Left',-1]])if(!d.graph[i].includes(i+k)&&!(i===4&&k===-21)&&!(i===457&&k===21))x.style['border'+side]='1px solid'
+  for(let [side,k] of [['Top',-width],['Right',1],['Bottom',width],['Left',-1]])if(!d.graph[i].includes(i+k)&&!(i===start&&k===entrance)&&!(i===target&&k===-entrance))x.style['border'+side]='1px solid'
  }
  function draw(){
-  nodes.forEach((x,i)=>x.className=(path.includes(i)?'route ':'')+(path.at(-1)===i?'picked':i===457?'exit':''))
-  say((path.at(-1)===457?'Bravo ! Le jardin du ':'Lettres traversées · ')+path.map(i=>d.letters[i]).join(''))
+  nodes.forEach((x,i)=>x.className=(path.includes(i)?'route ':'')+(path.at(-1)===i?'picked':i===target?'exit':''))
+  if(city&&path.at(-1)===target)return say('Bravo ! Le mot secret est TRÉSOR.')
+  say((path.at(-1)===target?'Bravo ! Le jardin du ':'Lettres traversées · ')+path.map(i=>d.letters[i]).join(''))
  }
  function step(i){
-  let j=path.at(-1),delta=i-j
+  let j=path.at(-1),delta=i-j;if(i<0||i>=nodes.length)return
   if(path.includes(i))path.splice(path.indexOf(i)+1)
-  else if(i%21===j%21||Math.floor(i/21)===Math.floor(j/21)){
-   let k=Math.sign(delta)*(Math.abs(delta)>=21?21:1)
+  else if(i%width===j%width||Math.floor(i/width)===Math.floor(j/width)){
+   let k=Math.sign(delta)*(Math.abs(delta)>=width?width:1)
    while(j!==i&&d.graph[j].includes(j+k)){j+=k;if(path.includes(j))path.pop();else path.push(j)}
   }
   draw()
  }
- b.onkeydown=e=>{let k={ArrowRight:1,ArrowLeft:-1,ArrowDown:21,ArrowUp:-21}[e.key];if(k){e.preventDefault();step(path.at(-1)+k)}}
+ b.onkeydown=e=>{let k={ArrowRight:1,ArrowLeft:-1,ArrowDown:width,ArrowUp:-width}[e.key];if(k){e.preventDefault();step(path.at(-1)+k)}}
  drag(b,i=>{b.focus({preventScroll:true});step(i)},step,()=>{});btn(box,'Retour d’une case',()=>{if(path.length>1)path.pop();draw()});draw()
 }
 function mark(x,v){
@@ -408,4 +411,31 @@ function toulouse(){
   feedback.textContent=msg;save()
  }
  update()
+}
+function weekend(){
+ const places=['Chenonceau','Villandry','Le Clos Lucé'],names=['Lina','Noé','Zoé'],days=['Vendredi','Samedi','Dimanche']
+ const panel=el(box,'div','weekend')
+ const keys=el(panel,'dl')
+ places.forEach((v,i)=>{el(keys,'dt','',v);el(keys,'dd','',['La galerie au-dessus du Cher','Le potager en carrés','Les machines de Léonard'][i])})
+ const clues=el(panel,'ol')
+ for(const v of ['Noé a choisi le potager.','Lina a choisi la sortie du samedi.','La famille a vu les machines le lendemain de sa visite au potager.'])el(clues,'li','',v)
+ const answers=['Noé','Villandry','Lina','Le Clos Lucé','Zoé','Chenonceau'],inputs=[]
+ days.forEach((day,i)=>{
+  const row=el(panel,'div','outing');el(row,'strong','',day)
+  ;[names,places].forEach((items,j)=>{
+   const k=i*2+j,label=j?'Lieu':'Prénom',q=el(row,'select')
+   q.setAttribute('aria-label',day+' · '+label)
+   q.add(new Option(label,''))
+   items.forEach(item=>q.add(new Option(item,item)))
+   q.value=s[k]||'';inputs.push(q)
+   q.onchange=()=>{s[k]=q.value;inputs.forEach(v=>v.removeAttribute('aria-invalid'));say('')}
+  })
+ })
+ btn(panel,'Vérifier',()=>{
+  let idx=inputs.findIndex(q=>!q.value)
+  if(idx>=0){inputs[idx].focus();return say('Complétez la ligne du '+days[Math.floor(idx/2)].toLowerCase()+'.')}
+  const errors=inputs.filter((q,k)=>q.value!==answers[k])
+  inputs.forEach((q,k)=>q.setAttribute('aria-invalid',q.value!==answers[k]))
+  say(errors.length?'À revoir · '+errors.map(q=>q.getAttribute('aria-label')).join(', '):'Bravo ! Vendredi, Noé a choisi le potager. Les machines viennent donc samedi, le jour de Lina. Il reste Chenonceau pour Zoé.')
+ })
 }

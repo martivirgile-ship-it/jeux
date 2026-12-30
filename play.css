@@ -83,3 +83,12 @@ input:focus{outline:2px solid var(--red);outline-offset:-2px}
 .shape7 [data-tile="0"]:not(.picked,.found){background:#f1d6ba}
 .shape7 [data-tile="1"]:not(.picked,.found){background:#f7e5d2}
 :is(.shape7,.shape3,.shape1) .found{background:#d7e3da;text-decoration:line-through}
+.weekend{max-width:570px;margin:auto;text-align:left;font-size:16px;line-height:1.45}
+.weekend dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.weekend dt{font-weight:bold}.weekend dd{margin:0}.weekend ol{padding-left:1.3em;margin:20px 0}
+.weekend li::marker{color:var(--red)}
+.outing{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;align-items:center;margin-bottom:12px}
+.outing select{min-width:0;width:100%;padding:8px 0;background:transparent;color:inherit;font:inherit;border:0;border-bottom:1px solid #938e82;border-radius:0}
+.outing select[aria-invalid=true]{border-bottom:2px solid var(--red)}
+.weekend>button{padding:10px 18px;background:#172b3b;color:white;margin-top:8px}
+@media(max-width:500px){.outing{grid-template-columns:1fr 1.45fr;gap:0 12px}.outing strong{grid-column:1/-1}.weekend dl{font-size:15px}}
