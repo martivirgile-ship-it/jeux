@@ -34,6 +34,7 @@ function render(){
  else if(id===6)dates()
  else if(id===8||id===10)cross()
  else if(id===9)glaces()
+ else if(id===13)toulouse()
  else clues()
 }
 function drag(board,start,move,finish){
@@ -355,4 +356,56 @@ function glaces(){
  }
  page.onsubmit=validate
  if(s.done)validate()
+}
+
+function toulouse(){
+ const page=el(box,'div','hunt')
+ el(page,'p','prompt','Un imprimeur a perdu son nom. Observe la façade et choisis un dessin par ligne. Les lettres s’inscriront en bas de la page.')
+ const rows=[],tiles=[]
+ for(const [i,[name,q,opts,letters,ans,tip]] of visite.entries()){
+  const row=el(page,'section','stop'),text=el(row,'div')
+  const h=el(text,'h3')
+  el(h,'span','',String(i+1).padStart(2,'0'));h.append(name)
+  el(text,'p','',q)
+  const detail=el(text,'details')
+  el(detail,'summary','','Un indice');el(detail,'p','',tip)
+  const group=el(row,'div','proofs')
+  group.setAttribute('role','group');group.setAttribute('aria-label',name)
+  rows.push([...opts].map((opt,j)=>{
+   const a=btn(group,'',()=>{s[i]=j;delete s.result;update()})
+   const img=el(a,'img');img.src='detail-t'+i+j+'.webp';img.alt=''
+   el(a,'span','',letters[j])
+   a.setAttribute('aria-label',opt+['',' côtés',' médaillons',''][i]+' · '+letters[j])
+   return a
+  }))
+ }
+ const panel=el(page,'div','press')
+ el(panel,'h3','','Le nom de l’imprimeur')
+ const strip=el(panel,'div','strip')
+ for(let i=0;i<4;i++)tiles.push(el(strip,'span'))
+ el(panel,'p','','Lis de droite à gauche, lettre par lettre. Quel est le nom de l’imprimeur ?')
+ const form=el(panel,'form'),answer=el(form,'input')
+ answer.setAttribute('aria-label','Nom de l’imprimeur');answer.placeholder='9 lettres';answer.autocomplete='off';answer.spellcheck=false;answer.maxLength=14;answer.value=s.name||''
+ const submit=el(form,'button','','Vérifier')
+ const feedback=el(panel,'output');feedback.setAttribute('aria-live','polite')
+ answer.oninput=()=>{s.name=answer.value;delete s.result;update()}
+ form.onsubmit=e=>{e.preventDefault();s.result=true;update()}
+ function update(){
+  const blank=[],wrong=[]
+  rows.forEach((row,i)=>{
+   const v=s[i]
+   row.forEach((a,j)=>a.setAttribute('aria-pressed',j===v))
+   tiles[i].textContent=visite[i][3][v]||'·'.repeat(visite[i][3][0].length)
+   if(v==null)blank.push(i+1);else if(v!==visite[i][4])wrong.push(i+1)
+  })
+  let msg=''
+  if(s.result){
+   if(blank.length)msg='Il reste à observer les détails suivants : '+blank.join(', ')+'.'
+   else if(wrong.length)msg='Regarde à nouveau '+(wrong.length===1?'le détail ':'les détails ')+wrong.join(', ')+'.'
+   else if(norm(answer.value)!=='GUTENBERG')msg='Tes dessins sont justes. Pars de la dernière lettre à droite et remonte jusqu’à la première.'
+   else msg='Bravo, Gutenberg ! Vers 1455, à Mayence, il imprime une Bible avec des caractères mobiles en métal. Les médaillons de la porte racontent justement l’histoire de l’imprimerie.'
+  }
+  feedback.textContent=msg;save()
+ }
+ update()
 }

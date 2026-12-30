@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr"><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>À l’envers · Virgile Marti</title><meta name="description" content="Dès 9 ans · Dans la cour de la bibliothèque d’étude et du patrimoine, 1, rue de Périgord à Toulouse. Place-toi face à l’entrée, sans gêner le passage."><link rel="stylesheet" href="style.css?v=8&v=ce214b9fae"><link rel="stylesheet" href="play.css?v=2&v=ce214b9fae"><link rel="stylesheet" href="glaces.css?v=3&v=ce214b9fae"><link rel="icon" type="image/png" sizes="32x32" href="icon32.png?v=ce214b9fae"><link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=ce214b9fae"><link rel="apple-touch-icon" href="icon180.png?v=ce214b9fae"><meta name="theme-color" content="#fcfbf7"><link rel="canonical" href="https://martivirgile-ship-it.github.io/jeux/toulouse/"><meta name="site-version" content="ce214b9fae"></head>
+<body id="haut"><header><a class="brand" href="./?v=ce214b9fae"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><path fill="none" stroke="currentColor" d="M.6.6h28.8v28.8H.6zM10 .6v29M20 .6v29M0 10h30M0 20h30"/><path d="M0 0h10v10H0zm10 10h10v10H10zm10 10h10v10H20z"/><path fill="#c62c1c" d="M10 10h10v10H10z"/></svg>Virgile Marti</a><nav><a aria-current="location" href="catalogue/?v=ce214b9fae">Les jeux</a><a href="redactions/?v=ce214b9fae">Sur mesure</a><a href="a-propos/?v=ce214b9fae">À propos</a><a href="mailto:virgile.marti@outlook.fr">Écrire</a></nav></header>
+<main><section class="reader" data-id="13" data-pdf="Toulouse-Envers-Virgile-Marti.pdf" data-note="Dès 9 ans · Dans la cour de la bibliothèque d’étude et du patrimoine, 1, rue de Périgord à Toulouse. Place-toi face à l’entrée, sans gêner le passage.">
+ <div class="tools"><a id="back" href="catalogue/?v=ce214b9fae">← Catalogue</a><button id="mode">Voir le corrigé</button><a id="pdf" target="_blank" rel="noopener">PDF ↗</a><button id="share" aria-live="polite">Copier le lien</button></div>
+ <div class="inside"><img class="book" src="detail13.webp?v=ce214b9fae" alt="La façade de la bibliothèque se déplie comme un livre ouvert."><div class="kind">Jeu de visite · Toulouse</div><h1 class="title" id="titre">À l’envers</h1><p>Dès 9 ans · Dans la cour de la bibliothèque d’étude et du patrimoine, 1, rue de Périgord à Toulouse. Place-toi face à l’entrée, sans gêner le passage.</p><div id="play"></div><img id="solution" hidden alt=""></div>
+ <div class="more"><a href="redactions/?v=ce214b9fae">Un jeu sur mesure ?</a><a href="cuisine/?v=ce214b9fae">À vos fourneaux →</a></div></section></main><footer>© Virgile Marti <a href="catalogue/?v=ce214b9fae">Catalogue</a><a href="redactions/?v=ce214b9fae">Sur mesure</a></footer><script src="visite.js?v=ce214b9fae"></script><script src="games.js?v=ce214b9fae"></script><script src="editions.js?v=ce214b9fae"></script><script src="play.js?v=7&v=ce214b9fae"></script><script>
+ startGame(document.querySelector('.reader'))
+ const selection=new URLSearchParams(location.search).get('selection')
+ const back=document.querySelector('#back')
+ if(selection==='patrimoine'){back.href='patrimoine/?v='+document.querySelector('[name=site-version]').content;back.textContent='← Visites'}
+ else if(selection&&/^[a-z]+$/.test(selection))back.hash=selection
+ const share=document.querySelector('#share')
+ share.onclick=async()=>{const url='https://martivirgile-ship-it.github.io/jeux/toulouse/'
+ try{await navigator.clipboard.writeText(url);share.textContent='Lien copié';setTimeout(()=>share.textContent='Copier le lien',1800)}
+ catch{window.prompt('Copiez le lien',url)}}
+
+ </script></body></html>

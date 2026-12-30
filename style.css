@@ -179,3 +179,48 @@ nav a{display:flex;align-items:center;min-height:44px;gap:4px}
 .heritage .brief{margin-bottom:40px}
 .heritage .brief p{font-size:19px}
 @media(max-width:620px){.heritage .rule i{display:none}.heritage .rule{padding-top:27px}.heritage .art{aspect-ratio:1.5}.heritage .lead{margin:18px 0 26px}.heritage .art img{width:100%;height:100%}}
+
+/* Jeux de visite */
+.enquete{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:6%;padding:48px 4%;border-bottom:1px solid #bcbab2}
+.enquete img,.book{display:block;width:100%;mix-blend-mode:multiply}
+.enquete h2{font:italic clamp(42px,5vw,68px)/1 Revue,Georgia;margin:20px 0 12px;color:#194683}
+.enquete p{font:19px/1.45 Georgia;margin-bottom:18px;max-width:38ch}
+.enquete>div a{display:inline-block;font-size:15px;margin:6px 21px 6px 0;color:#194683}
+.enquete a:hover{text-decoration:underline}
+.entry[href^="toulouse/"] .art img{object-fit:contain}
+.reader[data-id="13"]{--red:#194683;max-width:780px}
+.reader[data-id="13"] .inside{padding-top:28px}
+.book{max-width:382px;margin:0 auto 20px}
+.reader[data-id="13"] :is(.kind,#titre,.inside>p,.prompt){text-align:center}
+.reader[data-id="13"] #titre{font:italic clamp(48px,6vw,72px)/1 Revue,Georgia;color:#194683}
+.reader[data-id="13"] .inside>p{margin:12px auto;font:15px/1.5 Arial;max-width:55ch}
+.prompt{max-width:56ch;margin:14px auto 28px;font:18px/1.45 Georgia}
+.stop{display:grid;grid-template-columns:1fr 38%;align-items:center;gap:24px;padding:24px 0;border-top:1px solid #b1bdc8}
+.stop h3,.press h3{margin:0;font:25px/1.1 Revue,Georgia;letter-spacing:-.02em;color:#142e51}
+.stop h3 span{font-style:italic;display:inline-block;margin-right:12px;color:#194683}
+.stop p,.press p{margin:9px 0 0;font:17px/1.48 Georgia}
+.stop details{border:none}.stop summary{display:inline-block;font:14px Arial;padding:12px 0 6px;color:#194683}
+.stop summary:after{margin-left:8px}.stop details p{font-style:italic}
+.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.proofs button{border:0;border-bottom:2px solid transparent;text-align:center;padding:5px 0}
+.proofs img{width:100%;mix-blend-mode:multiply;max-width:72px;margin:auto}
+.proofs span{display:block;color:#102952;padding:7px 0;font-size:14px;letter-spacing:.08em}
+.proofs button:hover{border-color:#b1bdc8}
+.proofs [aria-pressed=true]{border-color:#194683;background:#e4edf3}
+.press{border-top:1px solid #102952;padding:26px 0}
+.press form,.strip{display:flex;gap:12px;margin:15px 0;flex-wrap:wrap}
+.press input{width:185px;max-width:100%;padding:10px 0;font:18px Arial;border:0;border-bottom:1px solid #102952;background:none;text-transform:uppercase}
+.press button{background:#194683;color:white;padding:11px 20px}
+.strip span{border-bottom:1px solid #194683;color:#102952;letter-spacing:.18em;padding:7px 9px 7px 13px;font:22px Georgia}
+.press output{line-height:1.55}
+@media(max-width:720px){
+.enquete{display:block;padding:28px 0}.enquete img{max-width:340px;margin:0 auto 20px}
+.enquete h2{margin:12px 0}.enquete p{font-size:17px}
+.stop{display:block;padding:20px 0}
+.stop p,.press p,.prompt{font-size:16px}.proofs{margin:8px auto 0;max-width:300px;gap:6px}
+.proofs img{max-width:60px}.press{padding:18px 0}.strip{gap:7px}.strip span{font-size:18px}
+.book{max-width:285px}
+}
+.gravure{float:right;width:clamp(92px,12vw,138px);margin:0 0 16px 30px}
+#play,#solution{clear:both}
+@media(max-width:620px){.gravure{width:74px;margin:0 0 8px 12px}.reader .inside:has(.gravure) #titre{font-size:30px}}
