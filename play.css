@@ -92,3 +92,8 @@ input:focus{outline:2px solid var(--red);outline-offset:-2px}
 .outing select[aria-invalid=true]{border-bottom:2px solid var(--red)}
 .weekend>button{padding:10px 18px;background:#172b3b;color:white;margin-top:8px}
 @media(max-width:500px){.outing{grid-template-columns:1fr 1.45fr;gap:0 12px}.outing strong{grid-column:1/-1}.weekend dl{font-size:15px}}
+.riddle{display:flex;gap:18px;text-align:left;padding:16px 0;border-top:1px solid #ccc5b8;font-size:17px;line-height:1.45}
+.riddle strong{color:var(--red);font-weight:400;font-style:italic}
+.riddle input{font:inherit;background:transparent;border:0;border-bottom:1px solid currentColor;width:9em;padding:6px 0;margin-right:12px}
+.riddle span{font-size:15px}
+.reader[data-id="19"] .slots .tint{border-bottom:3px solid var(--red)}

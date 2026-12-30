@@ -31,9 +31,11 @@ function render(){
  if([0,1,7,11,14].includes(id)||id===3&&!tab)search()
  else if(id===2||id===15)maze()
  else if(id===16)weekend()
- else if(id===4)sudoku()
+ else if(id===4||id===18)sudoku()
+ else if(id===17)charades()
+ else if(id===19)clues()
  else if(id===6)dates()
- else if(id===8||id===10)cross()
+ else if(id===8||id===10||id===20)cross()
  else if(id===9)glaces()
  else if(id===13)toulouse()
  else clues()
@@ -118,19 +120,19 @@ function mark(x,v){
  x.setAttribute('aria-label',names[v-1])
 }
 function sudoku(){
- const [a,z]=d[tab],n=Math.sqrt(a.length),w=n===4?2:3,h=n/w,chars=['★◉▣▰','CINÉMA','123456789'][tab],cells=[]
+ const [a,z]=d[tab],n=Math.sqrt(a.length),w=n===4?2:3,h=n/w,chars=id===18?'BRUCHE':['★◉▣▰','CINÉMA','123456789'][tab],cells=[]
  hint('Une seule fois par ligne, colonne et bloc. Sélectionnez une case puis un signe.')
  let b=grid(n,Math.min(390,n*65)),cursor=z.findIndex(v=>!v)
  b.classList.add('sudoku')
  function draw(){
-  cells.forEach((x,i)=>{if(tab===0)mark(x,z[i]||s[i]);else x.textContent=chars[(z[i]||s[i])-1]||'';x.className=z[i]?'fixed':cursor===i?'picked':'entry'})
+  cells.forEach((x,i)=>{if(tab===0&&id!==18)mark(x,z[i]||s[i]);else x.textContent=chars[(z[i]||s[i])-1]||'';x.className=z[i]?'fixed':cursor===i?'picked':'entry'})
   let full=a.every((v,i)=>z[i]||s[i])
-  say(full?(a.every((v,i)=>v===(z[i]||s[i]))?'Bravo ! Grille résolue.':'Il reste des erreurs.'):'')
+  say(full?(a.every((v,i)=>v===(z[i]||s[i]))?(id===18?'Bravo ! La troisième ligne donne BRUCHE.':'Bravo ! Grille résolue.'):'Il reste des erreurs.'):'')
  }
  function put(v){s[cursor]=v;draw()}
  z.forEach((v,i)=>{let x=btn(b,'',()=>{cursor=i;draw()});cells.push(x);x.disabled=!!v;x.setAttribute('aria-label','Ligne '+(1+Math.floor(i/n))+', colonne '+(i%n+1));if(i%w===0)x.style.borderLeftWidth='2px';if(Math.floor(i/n)%h===0)x.style.borderTopWidth='2px'})
- let keys=el(box,'div','keys');[...chars].forEach((l,i)=>{let key=btn(keys,l,()=>put(i+1));if(!tab)mark(key,i+1)});btn(keys,'⌫',()=>put(0))
- box.onkeydown=e=>{let j=norm(chars).indexOf(norm(e.key));if(['Backspace','Delete'].includes(e.key))put(0);else if(/^[1-9]$/.test(e.key)&&+e.key<=n)put(+e.key);else if(j>=0&&norm(e.key))put(j+1)}
+ let keys=el(box,'div','keys');[...chars].forEach((l,i)=>{let key=btn(keys,l,()=>put(i+1));if(!tab&&id!==18)mark(key,i+1)});btn(keys,'⌫',()=>put(0))
+ box.onkeydown=e=>{let j=e.key.length===1?norm(chars).indexOf(norm(e.key)):-1;if(['Backspace','Delete'].includes(e.key))put(0);else if(/^[1-9]$/.test(e.key)&&+e.key<=n)put(+e.key);else if(j>=0&&norm(e.key))put(j+1)}
  btn(box,'Vérifier',()=>{let m=0;a.forEach((v,i)=>{if(s[i]&&s[i]!==v){cells[i].classList.add('bad');m++}});if(m||a.some((v,i)=>!z[i]&&!s[i]))say(m?'Cases à revoir · '+m:'Aucune erreur pour le moment.')});draw()
 }
 function verify(items,win,read=x=>norm(x.value)){
@@ -181,7 +183,7 @@ function field(parent,key,name){
 function clues(){
  hint('Complétez les lignes sans accents. Lisez les cases teintées de haut en bas.')
  if(id===3)hint('Première grille · Il s’étend entre Sète et Marseillan. Seconde grille · Le vent la gonfle au-dessus du pont.')
- let groups=id===5||id===12?[d]:d.groups.map(g=>g.map(([a,c])=>[a,a.length-4,c])),items=[]
+ let groups=id===5||id===12||id===19?[d]:d.groups.map(g=>g.map(([a,c])=>[a,a.length-4,c])),items=[]
  groups.forEach((g,k)=>{
   let section=el(box,'div','definitions')
   g.forEach(([w,j,c],i)=>{
@@ -196,11 +198,11 @@ function clues(){
    })
   })
  })
- verify(items,id===12?'Le mot caché est CHAPITRE.':id===5?'Tony Ferret.':'Étang et voile.')
+ verify(items,id===19?'La roche de Solutré.':id===12?'Le mot caché est CHAPITRE.':id===5?'Tony Ferret.':'Étang et voile.')
 }
 function cross(){
  hint((id===10?'Écrivez Œ en deux cases, O puis E. ':'')+'Choisissez une définition, puis écrivez dans la grille. Touchez deux fois une intersection pour changer de sens.')
- const b=grid(11,410),cells={},items=[],nums=[...new Set(d.map(x=>x[2][0]))].sort((a,b)=>a-b),links=[]
+ const b=grid(id===20?8:11,410),cells={},items=[],nums=[...new Set(d.map(x=>x[2][0]))].sort((a,b)=>a-b),links=[]
  let current=d[0]
  const navigatorRow=el(box,'div','clueNav')
  function stepClue(direction){
@@ -224,7 +226,7 @@ function cross(){
  for(let row of d){
   row[2].forEach((i,j)=>{
    if(cells[i])return
-   let holder=el(b,'div','square');pos(holder,i,11)
+   let holder=el(b,'div','square');pos(holder,id===20?Math.floor(i/11)*8+i%11-2:i,id===20?8:11)
    if(nums.includes(i))el(holder,'small','',nums.indexOf(i)+1)
    let x=field(holder,i,'Case '+(i+1));cells[i]=x;items.push([x,row[0][j]]);x.maxLength=1
    let possible=d.filter(r=>r[2].includes(i))
@@ -438,4 +440,20 @@ function weekend(){
   inputs.forEach((q,k)=>q.setAttribute('aria-invalid',q.value!==answers[k]))
   say(errors.length?'À revoir · '+errors.map(q=>q.getAttribute('aria-label')).join(', '):'Bravo ! Vendredi, Noé a choisi le potager. Les machines viennent donc samedi, le jour de Lina. Il reste Chenonceau pour Zoé.')
  })
+}
+function charades(){
+ hint('Écris le mot entier sous chaque charade.')
+ let items=[]
+ d.forEach(([word,a,b,c,parts],i)=>{
+  let group=el(box,'div','riddle')
+  el(group,'strong','',String(i+1).padStart(2,'0'))
+  let body=el(group,'div')
+  for(let line of [a,b,c])el(body,'div','',line)
+  let x=field(body,i,'Réponse à la charade '+(i+1))
+  x.placeholder=word.length+' lettres'
+  let out=el(body,'span')
+  function show(){out.textContent=norm(x.value)===word?'✓ '+parts:''}
+  x.addEventListener('input',show);show();items.push([x,word])
+ })
+ verify(items,'Les trois charades sont résolues.')
 }
