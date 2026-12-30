@@ -172,3 +172,10 @@ nav a{display:flex;align-items:center;min-height:44px;gap:4px}
 .bio a{color:var(--red)}.bio a:hover{text-decoration:underline;text-underline-offset:4px}
 .bio img{width:100%;display:block;mix-blend-mode:multiply;margin-bottom:16px}
 @media(max-width:800px){.bio{display:block;padding:36px 0}.bio .sample{display:block;margin:34px 0 0;max-width:380px}.bio h1{margin-bottom:20px}}
+.heritage .rule{border-top:none;padding-top:42px}
+.heritage .lead{max-width:680px;margin:25px 0 42px;font:clamp(20px,2vw,27px)/1.35 Georgia;letter-spacing:-.02em}
+.heritage .art{aspect-ratio:1.26;margin-bottom:26px}
+.heritage .art img{object-fit:contain}
+.heritage .brief{margin-bottom:40px}
+.heritage .brief p{font-size:19px}
+@media(max-width:620px){.heritage .rule i{display:none}.heritage .rule{padding-top:27px}.heritage .art{aspect-ratio:1.5}.heritage .lead{margin:18px 0 26px}.heritage .art img{width:100%;height:100%}}

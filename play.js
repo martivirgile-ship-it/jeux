@@ -48,14 +48,18 @@ function search(){
  hint('Touchez la première puis la dernière lettre de chaque mot, ou glissez de l’une à l’autre.')
  const n=d.n,b=grid(n,n*32),cells={},words=Object.keys(d.words).sort((a,b)=>a.localeCompare(b,'fr')),list=el(box,'div','words'),found=s.found??=[]
  b.classList.add('search','shape'+id)
- const stage=el(box,'div','stage');stage.append(b)
+ const stage=el(box,'div','stage')
+ if(id===1){const flower=el(stage,'img','bloom');flower.src='detail1.webp';flower.alt=''}
+ stage.append(b)
  if(n===24){
   let zoom=btn(box,'Agrandir la grille',()=>{let on=stage.classList.toggle('zoom');zoom.textContent=on?'Taille normale':'Agrandir la grille';b.classList.toggle('tap',on)})
   box.insertBefore(zoom,stage);zoom.className='zoomLink'
  }
  const count=el(box,'div','count')
  let first=null,second=false
- Object.entries(d.grid).forEach(([i,l])=>{let x=btn(b,l,()=>{});cells[i]=x;x.dataset.i=i;pos(x,i,n);x.onclick=e=>{if(!e.detail){begin(+i);end(+i)}}})
+ Object.entries(d.grid).forEach(([i,l])=>{let x=btn(b,l,()=>{});cells[i]=x;x.dataset.i=i;pos(x,i,n)
+  if(id===3)x.dataset.boat=i>=180?(i>=195&&i<210?'port':'keel'):i%15===7?'keel':i%15<7?'port':'sail'
+  if(id===7)x.dataset.tile=i%2;x.onclick=e=>{if(!e.detail){begin(+i);end(+i)}}})
  let tags=words.map(w=>el(list,'span','',id===11&&w==='ARRIVEE'?'ARRIVÉE':w.replace('OE','Œ')))
  function paint(last){
   let used=new Set(found.flatMap(w=>d.words[w])),done=found.length===words.length
@@ -137,14 +141,34 @@ function verify(items,win,read=x=>norm(x.value)){
  btn(box,'Vérifier',()=>check(true));box.addEventListener('input',()=>check());check()
 }
 function dates(){
- hint('Associez chaque événement à une année. Dans l’ordre chronologique, les lettres donnent le nom du premier maire.')
- let years=[1878,1885,1893,1896,1897,1903],items=[]
- for(let i of [4,0,5,2,1,3]){
-  let row=el(box,'label','date');el(row,'b','','THOMAS'[i]);el(row,'span','',d[i])
-  let x=el(row,'select');x.add(new Option('Année',''));years.forEach(y=>x.add(new Option(y,y)));x.value=s[i]||'';items.push([x,String(years[i])]);x.oninput=()=>{s[i]=x.value;show()}
+ const years=[1878,1885,1893,1896,1897,1903],items=[],fields=[]
+ hint('Choisissez une année par événement. Chaque année ne sert qu’une fois. Lisez ensuite le nom du premier maire de gauche à droite.')
+ const list=el(box,'div','timeline')
+ for(const i of [4,0,5,2,1,3]){
+  const row=el(list,'label','date')
+  el(row,'b','','THOMAS'[i]);el(row,'span','event',d[i])
+  const pick=el(row,'span','yearPick'),x=el(pick,'select')
+  x.setAttribute('aria-label','Année — '+d[i])
+  x.add(new Option('Année',''))
+  years.forEach(y=>x.add(new Option(y,y)))
+  x.value=s[i]||'';items.push([x,String(years[i])]);fields[i]=x
+  x.oninput=()=>{s[i]=x.value;show()}
  }
- let code=el(box,'div','code')
- function show(){code.textContent=years.map(y=>{let keys=Object.keys(s).filter(k=>+s[k]===y);return keys.length===1?'THOMAS'[keys[0]]:'·'}).join(' ')}
+ const code=el(box,'div','chronology')
+ const slots=years.map(y=>{
+  const slot=el(code,'div')
+  el(slot,'span','',String(y));return el(slot,'strong')
+ })
+ function show(){
+  for(const x of fields){
+   x.classList.toggle('filled',!!x.value)
+   for(const option of x.options)option.disabled=!!option.value&&fields.some(other=>other!==x&&other.value===option.value)
+  }
+  slots.forEach((slot,k)=>{
+   const indices=fields.map((x,i)=>+x.value===years[k]?i:-1).filter(i=>i>=0)
+   slot.textContent=indices.length===1?'THOMAS'[indices[0]]:indices.length?'?':''
+  })
+ }
  show();verify(items,'Eugène Désiré Thomas.')
 }
 function field(parent,key,name){
@@ -152,6 +176,7 @@ function field(parent,key,name){
 }
 function clues(){
  hint('Complétez les lignes sans accents. Lisez les cases teintées de haut en bas.')
+ if(id===3)hint('Première grille · Il s’étend entre Sète et Marseillan. Seconde grille · Le vent la gonfle au-dessus du pont.')
  let groups=id===5||id===12?[d]:d.groups.map(g=>g.map(([a,c])=>[a,a.length-4,c])),items=[]
  groups.forEach((g,k)=>{
   let section=el(box,'div','definitions')
@@ -179,12 +204,13 @@ function cross(){
   choose(next)
   cells[next[2][0]].focus({preventScroll:true})
  }
- const prev=btn(navigatorRow,'←',()=>stepClue(-1))
+ const prev=btn(navigatorRow,'',()=>stepClue(-1))
  prev.setAttribute('aria-label','Définition précédente')
  const clue=el(navigatorRow,'p','current')
  clue.setAttribute('aria-live','polite')
- const next=btn(navigatorRow,'→',()=>stepClue(1))
+ const next=btn(navigatorRow,'',()=>stepClue(1))
  next.setAttribute('aria-label','Définition suivante')
+ for(const arrow of [prev,next])arrow.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M3 12H21M14 5L21 12L14 19" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
  function choose(row){
   current=row;clue.textContent=caption(row)
   for(let i in cells)cells[i].classList.toggle('tint',row[2].includes(+i))
