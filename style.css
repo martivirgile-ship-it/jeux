@@ -245,3 +245,16 @@ nav a{display:flex;align-items:center;min-height:44px;gap:4px}
 .courRow button:focus-visible{outline:2px solid #185bbb;outline-offset:1px}
 .courRow span{font-size:15px}
 .garden button.gardenCheck{padding:10px 19px;min-height:44px}
+
+.reader:has(.album) .inside{max-width:680px;margin:auto}
+.album .cue{font:italic 18px/1.35 Georgia,serif;color:#1f4891;min-height:3em}
+.album .courRow button{min-width:0;width:100%;font-size:clamp(16px,4.4vw,21px)}
+.album .courRow button[aria-pressed=true]{border-radius:0}
+[data-id="28"] .album .courRow button[aria-pressed=true]{color:#355a96;background:none;text-decoration:line-through 2px}
+.album .surname{margin-top:14px}.album .surname strong{letter-spacing:.1em;overflow-wrap:anywhere;font-size:clamp(14px,3.8vw,19px)}
+.album .unpick{margin-right:16px;text-decoration:underline;min-height:44px}
+.album .unpick:disabled{opacity:.5}
+.album .courRow button[aria-pressed=true]{color:#102952;background:radial-gradient(circle,#fff 0 11px,#204ea8 11px 12px,transparent 13px)}
+[data-id="29"] .album .courRow button[aria-pressed=true]{background:radial-gradient(circle,#fff 0 17px,#204ea8 17px 18px,transparent 19px)}
+[data-id="28"] .album .courRow button[aria-pressed=true]{background:none}
+.reader .album button.gardenCheck{padding:10px 18px}

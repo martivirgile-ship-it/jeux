@@ -32,6 +32,7 @@ function render(){
  else if(id===2||id===15)maze()
  else if(id===16)weekend()
  else if(id===4||id===18)sudoku()
+ else if(id>=27&&id<=29)album()
  else if(id===25||id===26)courtyard()
  else if(id>=21)river()
  else if(id===17)charades()

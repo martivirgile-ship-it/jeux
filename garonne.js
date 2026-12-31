@@ -82,3 +82,36 @@ function courtyard(){
  }
  paint()
 }
+
+
+const albumData=[{"rows": [["C", "H", "A", "U", "V", "E", "-", "S", "O", "U", "R", "I", "S"], ["L", "Y", "N", "X"], ["C", "H", "O", "U", "E", "T", "T", "E"]], "answer": [14, 5, 20, 16], "label": "Les quatre lettres", "intro": "Chaque indice te donne une lettre. Prends-la dans le nom de l’animal que tu reconnais, puis lis les quatre lettres dans l’ordre des indices.", "clues": ["Deuxième lettre du seul animal sans ailes.", "Sixième lettre de celui qui vole sans plumes.", "Quatrième lettre de l’oiseau.", "Dernière lettre du félin."], "why": "Le lynx donne Y et X, la chauve-souris donne E et la chouette donne U. Dans la gravure de Goya, le lynx reste aux aguets aux pieds du dormeur.", "alt": "De gauche à droite, une chauve-souris, un lynx et une chouette.", "bird": "Chouette"}, {"rows": [["C", "J", "O", "A", "N", "N", "T", "E", "R", "A"], ["E", "V", "B", "A", "R", "S", "I", "S", "L", "E"]], "answer": [1, 3, 4, 7, 9, 11, 14, 16, 18], "label": "L’instrument", "intro": "Barre les lettres de JANE AVRIL dans l’ordre. Lis de gauche à droite, puis passe à la ligne suivante. Prends toujours la première lettre qui convient, sans revenir en arrière.", "clues": ["Lis les lettres restantes dans le même sens.", "Sur le dessin, retrouve la main qui tient l’instrument."], "why": "Une fois JANE AVRIL barré, il reste CONTR sur la première ligne et EBASSE sur la seconde. Dans l’affiche de 1893, Lautrec se sert du manche de la contrebasse pour encadrer la danseuse.", "alt": "Une danseuse lève la jambe. À droite, une main serre un long manche à cordes terminé par une volute.", "bird": "Chouette"}, {"rows": [["AS", "ON", "AC", "IL", "ES", "OU", "IS"], ["AR", "TI", "AU", "OS", "ER", "AN", "PI"], ["GA", "LE", "LU", "RO", "MI", "CA", "BA"]], "answer": [16, 13, 2], "label": "Le village natal", "intro": "À Auch, l’escalier monumental compte 373 marches en incluant les doubles volées. Monte les trois paliers du jeu de bas en haut avec le code 3, 7, 3.", "clues": ["En bas, prends la 3ᵉ paire en partant de la gauche.", "Au milieu, prends la 7ᵉ paire depuis la gauche.", "En haut, prends la 3ᵉ paire depuis la gauche."], "why": "De bas en haut, on lit LU, PI, puis AC. Charles de Batz, dit d’Artagnan, est né au château de Castelmore, à Lupiac. À Auch, sa statue en bronze veille sur l’escalier.", "alt": "Évocation de la statue de d’Artagnan devant les volées de l’escalier et les deux tours de la cathédrale.", "bird": "Chouette"}];
+function album(){
+ const g=id===27,l=id===28, data=albumData[id-27], {rows,clues,answer,why,alt}=data, a=s.trail??=[], keys=[]
+ box.className='garden album'
+ let img=el(box,'img');img.src='detail'+id+'.webp';img.alt=alt
+ el(box,'p','',data.intro)
+ const cue=el(box,'div','cue')
+ let k=0
+ rows.forEach((v,j)=>{
+ let row=el(box,'div','courRow');row.style.setProperty('--count',v.length)
+ v.forEach((letter,i)=>{
+ let index=k++,b=btn(row,letter,()=>{
+ if(a.includes(index))a.splice(a.indexOf(index))
+ else if(a.length<answer.length)a.push(index)
+ paint();say('')
+ })
+ b.setAttribute('aria-label',(g?['Chauve-souris','Lynx',data.bird][j]:l?'Ligne '+(j+1):'Palier '+(3-j))+', position '+(i+1)+', '+letter)
+ keys.push(b)
+ })
+ })
+ const line=el(box,'div','surname');el(line,'span','',data.label);let word=el(line,'strong')
+ let undo=btn(box,'Annuler le dernier choix',()=>{a.pop();paint();say('')});undo.className='unpick'
+ let check=btn(box,'Vérifier',()=>{let x=a.findIndex((v,i)=>v!==answer[i]);say(x<0?'Bravo ! '+why:l?'Reprends à la lettre '+(x+1)+' de JANE AVRIL. Prends la première occurrence disponible après ton dernier bon choix.':'Revois l’indice '+(x+1)+' puis reprends à partir de là.')});check.className='gardenCheck'
+ function paint(){
+ keys.forEach((v,k)=>v.setAttribute('aria-pressed',String(a.includes(k))))
+ word.textContent=l?rows.flat().filter((v,i)=>!a.includes(i)).join(''):a.map(i=>rows.flat()[i]).join('').padEnd(g?4:6,'_')
+ cue.textContent=a.length===answer.length?'Lis ta réponse puis vérifie-la.':l?'Barre le '+('JANEAVRIL'[a.length])+' de JANE AVRIL ('+(a.length+1)+'/9).':(a.length+1)+' / '+answer.length+'   '+clues[a.length]
+ undo.disabled=!a.length;check.disabled=a.length!==answer.length;save()
+ }
+ paint()
+}
