@@ -52,3 +52,33 @@ function garden(){
  }
  paint()
 }
+function courtyard(){
+ const m=id===26, a=s.picks??=m?Array(5).fill(null):[], buttons=[],pairs=['ST','EL','PA'],rows=['OLALE','PCUCI']
+ box.className='garden'
+ el(box,'p','',m?'Sur le dessin, regarde la petite fenêtre au-dessus de chaque arcade, juste sous le toit. Choisis la lettre du haut pour une fenêtre ronde et celle du bas pour une fenêtre carrée.':'Dans la cour de l’hôtel d’Assézat, observe le haut des colonnes. Choisis les paires de lettres de bas en haut, en commençant par le rez-de-chaussée.')
+ const im=el(box,'img');im.src='detail'+id+'.webp';im.alt=m?'Sous le toit, une fenêtre ronde, deux carrées, une ronde et une carrée.':'À gauche deux spirales, au centre des feuilles et à droite une pierre sans décor.'
+ for(let j=0;j<(m?2:1);j++){
+  const row=el(box,'div','courRow');row.style.setProperty('--count',m?5:3)
+  if(m)row.style.marginInline='8%'
+  Array.from(m?rows[j]:pairs).forEach((v,i)=>{
+   let k=btn(row,v,()=>{
+    if(m)a[i]=a[i]===j?null:j
+    else if(a.includes(i))a.splice(a.indexOf(i),1)
+    else a.push(i)
+    paint();say('')
+   })
+   k.setAttribute('aria-label',m?'Arcade '+(i+1)+(j?', carrée, ':', ronde, ')+v:'Chapiteau '+(i+1)+', '+v)
+   buttons.push(k)
+  })
+ }
+ el(box,'p','',m?'Lis tes lettres de gauche à droite. Les lettres restantes complètent le nom de la … Nationale. La façade a été recomposée pour le jeu.':'En bas, le chapiteau est tout simple. Au premier étage, il porte deux spirales. Tout en haut, il se couvre de feuilles. Pour retirer une paire, touche-la à nouveau.')
+ const out=(m?['Fenêtres rondes','Lieu à compléter']:['La plante mystère']).map(t=>{let l=el(box,'div','surname');el(l,'span','',t);return el(l,'strong')})
+ const check=btn(box,'Vérifier',()=>say(a.join('')===(m?'01101':'201')?(m?'Bravo ! Oculi est le pluriel latin d’oculus. Sous les arcades de la place Nationale se cachent deux galeries.':'Bravo ! Les teinturiers tiraient du bleu des feuilles du pastel. Pierre d’Assézat faisait commerce de cette plante.'):(m?'Regarde encore sous le toit, au-dessus des arcades '+a.flatMap((v,i)=>v!==Number('01101'[i])?[i+1]:[]).join(', ')+'.':'Repars du chapiteau le plus simple, puis cherche les spirales.')))
+ check.className='gardenCheck'
+ function paint(){
+ buttons.forEach((v,k)=>v.setAttribute('aria-pressed',m?a[k%5]===Math.floor(k/5):a.includes(k)))
+ out.forEach((v,j)=>v.textContent=m?a.map((x,i)=>x===null?'_':rows[x^j][i]).join(''):a.map(x=>pairs[x]).join('').padEnd(6,'_'))
+ check.disabled=m?a.includes(null):a.length<3;save()
+ }
+ paint()
+}
