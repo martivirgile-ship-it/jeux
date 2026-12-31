@@ -244,3 +244,4 @@ nav a{display:flex;align-items:center;min-height:44px;gap:4px}
 .courRow button[aria-pressed=true]{color:white;background:#143562;border-radius:50%}
 .courRow button:focus-visible{outline:2px solid #185bbb;outline-offset:1px}
 .courRow span{font-size:15px}
+.garden button.gardenCheck{padding:10px 19px;min-height:44px}
