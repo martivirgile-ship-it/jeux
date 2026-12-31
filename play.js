@@ -24,7 +24,7 @@ function render(){
  play.replaceChildren()
  const labels=id===9?['1. Les prix','2. Les promos','3. Le partage']:id===4?['Symboles','Cinéma','Chiffres']:id===3?['Le voilier','Mots fléchés']:[]
  if(labels.length){let bar=el(play,'div','tabs');labels.forEach((v,i)=>btn(bar,v,()=>{memory['tab'+id]=tab=i;render();save()}).setAttribute('aria-pressed',i===tab))}
- let k=(id===9?'glaces2':id)+'-'+tab;s=memory[k]??={}
+ let k=(id===22?'garden':id===9?'glaces2':id)+'-'+tab;s=memory[k]??={}
  box=el(play,'div');let actions=el(play,'div','actions')
  status=el(actions,'output');status.setAttribute('aria-live','polite')
  let clear=btn(actions,'Recommencer',()=>{if(clear.textContent==='Tout effacer ?'){delete memory[k];save();render()}else{clear.textContent='Tout effacer ?';setTimeout(()=>clear.textContent='Recommencer',3000)}})
