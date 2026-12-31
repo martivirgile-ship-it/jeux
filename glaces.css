@@ -1,15 +1,15 @@
-.glaces{max-width:530px;margin:20px auto;color:#142632}
+.glaces{max-width:530px;margin:20px auto;color:#102952}
 .glaces h3{font:30px Revue,Georgia;margin:0 0 8px;letter-spacing:-.03em}
 .glaces .context{margin-bottom:15px}
 .ticket,.price{display:flex;align-items:center;gap:10px;padding:10px 0}
 .ticket{justify-content:center;gap:4%;font:24px Revue,Georgia}
 .ticket svg{width:12%;max-width:45px}
 .ticket span{width:72px}
-.price{border-bottom:1px solid #c8c3b9;font:18px/1.3 Georgia}
+.price{border-bottom:1px solid #c2d0e0;font:18px/1.3 Georgia}
 .price span:first-child{flex:1}
-.price input,.price select{background:white;border:1px solid #9a9990;border-radius:0;padding:8px 4px;width:78px;text-align:center;font:18px Arial;color:inherit}
+.price input,.price select{background:white;border:1px solid #9faec2;border-radius:0;padding:8px 4px;width:78px;text-align:center;font:18px Arial;color:inherit}
 .price input[aria-invalid=true]{border-bottom:3px solid var(--red)}
-.glaces .check,.explain button{font:16px Arial;color:white;background:#142632;padding:11px 20px;margin-top:16px}
+.glaces .check,.explain button{font:16px Arial;color:white;background:#102952;padding:11px 20px;margin-top:16px}
 .explain:not(:empty){border-left:2px solid var(--red);padding-left:14px;margin-top:18px}
 .explain p{margin:0 0 12px}.explain button{background:var(--red)}
 .rate{display:block;margin:12px 0}.rate input{display:block;width:100%;margin:0;accent-color:var(--red);height:34px}
@@ -19,6 +19,6 @@ dialog:has(.glaces) .inside{max-width:610px;margin:auto}dialog:has(.glaces) .ins
 .glaces>strong{display:block;margin:18px 0 2px}
 .bet,.votes{display:flex;align-items:center;gap:12px}
 .votes{margin:10px 0;gap:6px;flex-wrap:wrap}
-.votes button{padding:9px 13px;border:1px solid #142632;font-size:15px}
-.votes [aria-pressed=true]{color:white;background:#142632;text-decoration:underline;text-underline-offset:4px}
-.explain .votes button[aria-pressed=false]{background:transparent;color:#142632}.explain .votes button{margin-top:0}.price input[aria-invalid=true]{outline:1px solid var(--red)}
+.votes button{padding:9px 13px;border:1px solid #102952;font-size:15px}
+.votes [aria-pressed=true]{color:white;background:#102952;text-decoration:underline;text-underline-offset:4px}
+.explain .votes button[aria-pressed=false]{background:transparent;color:#102952}.explain .votes button{margin-top:0}.price input[aria-invalid=true]{outline:1px solid var(--red)}

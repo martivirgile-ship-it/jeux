@@ -273,8 +273,8 @@ function glaces(){
   fields.push({field,cents,tip})
  }
  const icon=pot=>'<svg aria-hidden="true" viewBox="0 0 42 54">'+(pot?
- '<g stroke="#19262c" stroke-width="1.5"><circle cx="13" cy="24" r="10" fill="#ffcb57"/><circle cx="29" cy="24" r="10" fill="white"/><circle cx="21" cy="14" r="10" fill="#bd321f"/><path fill="white" d="M3 26h36l-5 21H8Z"/></g><path fill="#bd321f" d="M9 27h6l1 19h-4zm10 0h5v19h-5zm9 0h6l-4 19h-4z"/>':
- '<path d="M9 20h24L21 51z" fill="#ffcb57" stroke="#142632" stroke-width="1.5"/><path d="M12 27l15 7m-12-2 12 6m3-11-15 7m12-2-10 6" fill="none" stroke="#142632"/><path d="M7 20C6-2 36-2 35 20Q38 27 27 24Q22 28 16 24Q4 28 7 20Z" fill="#bd321f" stroke="#142632" stroke-width="1.5"/><path d="M12 15l4-5" stroke="white" stroke-width="2"/>')+'</svg>'
+ '<g stroke="#102952" stroke-width="1.5"><circle cx="13" cy="24" r="10" fill="#bfdafa"/><circle cx="29" cy="24" r="10" fill="white"/><circle cx="21" cy="14" r="10" fill="#2355a0"/><path fill="white" d="M3 26h36l-5 21H8Z"/></g><path fill="#2355a0" d="M9 27h6l1 19h-4zm10 0h5v19h-5zm9 0h6l-4 19h-4z"/>':
+ '<path d="M9 20h24L21 51z" fill="#bfdafa" stroke="#102952" stroke-width="1.5"/><path d="M12 27l15 7m-12-2 12 6m3-11-15 7m12-2-10 6" fill="none" stroke="#102952"/><path d="M7 20C6-2 36-2 35 20Q38 27 27 24Q22 28 16 24Q4 28 7 20Z" fill="#2355a0" stroke="#102952" stroke-width="1.5"/><path d="M12 15l4-5" stroke="white" stroke-width="2"/>')+'</svg>'
  el(page,'h3','',['Le prix a fondu','Quelle promo choisir ?','Et si on n’a pas bu ?'][tab])
  let choice
  if(tab===0){
