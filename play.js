@@ -54,7 +54,8 @@ function drag(board,start,move,finish){
  board.onpointercancel=()=>{down=false;finish(null)}
 }
 function search(){
- hint('Touchez la première puis la dernière lettre de chaque mot, ou glissez de l’une à l’autre.')
+ const direction={0:'dans les huit sens',1:'vers la droite, vers le bas ou en diagonale vers le bas à gauche',3:'vers la droite, vers le bas ou en diagonale vers le bas',7:'vers la droite, à la verticale ou en diagonale',11:'dans les deux sens, même en diagonale',14:'vers la droite ou vers le bas'}[id]
+ hint((id===14||id===3?'Cherche':'Cherchez')+' les mots de la liste '+direction+'. '+(id===14||id===3?'Touche':'Touchez')+' la première lettre du mot, puis la dernière.'+([0,7,11,14].includes(id)?' À la fin, les lettres restantes se lisent ligne par ligne, de gauche à droite.':''))
  const n=d.n,b=grid(n,n*32),cells={},words=Object.keys(d.words).sort((a,b)=>a.localeCompare(b,'fr')),list=el(box,'div','words'),found=s.found??=[]
  b.classList.add('search','shape'+id)
  const stage=el(box,'div','stage')
@@ -94,7 +95,7 @@ function search(){
 }
 function maze(){
  const city=id===15,width=city?20:21,target=city?79:457,start=city?80:4,entrance=city?-1:-21
- hint('Partez du point rouge. Glissez, touchez un couloir ou utilisez les flèches. Revenez sur vos pas pour effacer.')
+ hint('Pars '+(city?'de la gauche et rejoins la sortie à droite.':'du haut et rejoins la sortie en bas.')+' Suis les couloirs avec ton doigt ou les flèches du clavier. Lis les lettres sur ton chemin. Pour effacer, reviens en arrière.')
  let b=grid(width,490),nodes=[],path=s.route??=[start];b.classList.add('maze');b.tabIndex=0;b.setAttribute('aria-label','Labyrinthe, déplacement avec les flèches')
  const size=Object.keys(d.graph).length;for(let i=0;i<size;i++){
   let x=el(b,'div','',d.letters[i]||'');nodes.push(x);x.dataset.i=i
@@ -126,7 +127,7 @@ function mark(x,v){
 }
 function sudoku(){
  const [a,z]=d[tab],n=Math.sqrt(a.length),w=n===4?2:3,h=n/w,chars=id===18?'BRUCHE':['★◉▣▰','CINÉMA','123456789'][tab],cells=[]
- hint('Une seule fois par ligne, colonne et bloc. Sélectionnez une case puis un signe.')
+ hint('Touchez une case vide, puis choisissez '+(id===18||tab===1?'une lettre':tab===2?'un chiffre':'un symbole')+' sous la grille. Chaque ligne, chaque colonne et chaque bloc doit contenir les '+n+' signes sans répétition.')
  let b=grid(n,Math.min(390,n*65)),cursor=z.findIndex(v=>!v)
  b.classList.add('sudoku')
  function draw(){
@@ -153,7 +154,7 @@ function verify(items,win,read=x=>norm(x.value)){
 }
 function dates(){
  const years=[1878,1885,1893,1896,1897,1903],items=[],fields=[]
- hint('Choisissez une année par événement. Chaque année ne sert qu’une fois. Lisez ensuite le nom du premier maire de gauche à droite.')
+ hint('Associez chaque événement à une année différente. Sa lettre se place sous la date choisie. Lisez les six lettres de gauche à droite.')
  const list=el(box,'div','timeline')
  for(const i of [4,0,5,2,1,3]){
   const row=el(list,'label','date')
@@ -186,7 +187,7 @@ function field(parent,key,name){
  let x=el(parent,'input');x.autocomplete='off';x.spellcheck=false;x.setAttribute('aria-label',name);x.value=s[key]||'';x.oninput=()=>{s[key]=x.value};return x
 }
 function clues(){
- hint('Complétez les lignes sans accents. Lisez les cases teintées de haut en bas.')
+ hint('Trouvez un mot par définition. Écrivez une lettre par case, sans accent. Lisez ensuite les cases colorées de haut en bas.')
  if(id===3)hint('Première grille · Il s’étend entre Sète et Marseillan. Seconde grille · Le vent la gonfle au-dessus du pont.')
  let groups=id===5||id===12||id===19?[d]:d.groups.map(g=>g.map(([a,c])=>[a,a.length-4,c])),items=[]
  groups.forEach((g,k)=>{
@@ -206,7 +207,7 @@ function clues(){
  verify(items,id===19?'La roche de Solutré.':id===12?'Le mot caché est CHAPITRE.':id===5?'Tony Ferret.':'Étang et voile.')
 }
 function cross(){
- hint((id===10?'Écrivez Œ en deux cases, O puis E. ':'')+'Choisissez une définition, puis écrivez dans la grille. Touchez deux fois une intersection pour changer de sens.')
+ hint((id===10?'Écrivez Œ en deux cases, O puis E. ':'')+'Choisissez une définition et tapez le mot dans la grille. À un croisement, touchez de nouveau la case pour changer de sens.')
  const b=grid(id===20?8:11,410),cells={},items=[],nums=[...new Set(d.map(x=>x[2][0]))].sort((a,b)=>a-b),links=[]
  let current=d[0]
  const navigatorRow=el(box,'div','clueNav')
@@ -282,7 +283,7 @@ function glaces(){
  el(page,'h3','',['Le prix a fondu','Quelle promo choisir ?','Et si on n’a pas bu ?'][tab])
  let choice
  if(tab===0){
-  note('Comparez les deux additions. Sur la deuxième, une coupe remplace un cornet. Retrouvez le prix de chaque dessert.')
+  note('Sur la deuxième addition, une coupe remplace un cornet. Calculez la différence entre les deux totaux. De combien la coupe est-elle plus chère ? Utilisez cet écart pour trouver les deux prix.')
   for(let j of [0,1]){
    const row=el(page,'div','ticket')
    row.setAttribute('role','img');row.setAttribute('aria-label',j?'Un cornet et deux coupes coûtent 11 euros':'Deux cornets et une coupe coûtent 10 euros')
@@ -302,7 +303,7 @@ function glaces(){
    }
   }
   el(bet,'span','','Votre pari');poll('guess',['A','B','C'])
-  note('Indiquez le prix des six cornets pour chaque offre. Vous pouvez aussi afficher les totaux et les comparer.')
+  note('Calculez les trois prix ou choisissez « Afficher les trois totaux ». Sélectionnez ensuite l’offre la moins chère en bas.')
   line('A. Deux cornets offerts sur six. Vous en payez quatre à 3 €.','a',1200,'Deux lots de trois, donc deux cornets gratuits.')
   line('B. 30 % de remise. Retirez 5,40 € du total de 18 €.','b',1260,'Soustrayez 5,40 € de 18 €.')
   line('C. Après 25 % de remise, il reste 13,50 €. Retirez encore 10 % (1,35 €).','c',1215,'Retirez 1,35 € de 13,50 €.')
@@ -313,7 +314,7 @@ function glaces(){
   for(let v of ['','A','B','C'])choice.add(new Option(v||'…',v))
   choice.value=s.choice||'';choice.onchange=()=>{s.choice=choice.value;refresh()}
  }else{
-  note('Trois couples ont passé la journée ensemble. Lou a payé le pédalo (36 €), Sam les boissons (15 €) et Kim les glaces (12 €). Le couple de Kim n’a rien bu. Dans chaque cas, combien Sam et Kim doivent-ils rembourser à Lou ?')
+  note('Trois couples ont passé la journée ensemble. Lou a payé le pédalo (36 €), Sam les boissons (15 €) et Kim les glaces (12 €). Le couple de Kim n’a rien bu. Pour chaque partage, calculez la part de chaque couple. Retirez ce que Sam et Kim ont déjà payé pour trouver ce que chacun doit à Lou.')
   el(page,'strong','','1. Les trois couples partagent les 63 € à parts égales')
   line('Sam verse à Lou','sam',600,'Déduisez les 15 € déjà réglés par Sam de sa part.')
   line('Kim verse à Lou','kim',900,'Kim a déjà payé les glaces. Combien manque-t-il pour atteindre une part ?')
@@ -370,7 +371,7 @@ function glaces(){
 
 function toulouse(){
  const page=el(box,'div','hunt')
- el(page,'p','prompt','Un imprimeur a perdu son nom. Observe la façade et choisis un dessin par ligne. Les lettres s’inscriront en bas de la page.')
+ el(page,'p','prompt','Retrouve sur la façade le détail décrit dans chaque question. Touche le dessin qui lui ressemble. Les lettres apparaissent en bas.')
  const rows=[],tiles=[]
  for(const [i,[name,q,opts,letters,ans,tip]] of visite.entries()){
   const row=el(page,'section','stop'),text=el(row,'div')
@@ -420,6 +421,7 @@ function toulouse(){
  update()
 }
 function weekend(){
+ hint('Qui a choisi chaque sortie ? Lis les trois indices, puis choisis un prénom et un lieu pour chaque jour. Utilise chaque prénom et chaque lieu une seule fois.')
  const places=['Chenonceau','Villandry','Le Clos Lucé'],names=['Lina','Noé','Zoé'],days=['Vendredi','Samedi','Dimanche']
  const panel=el(box,'div','weekend')
  const keys=el(panel,'dl')
@@ -447,7 +449,7 @@ function weekend(){
  })
 }
 function charades(){
- hint('Écris le mot entier sous chaque charade.')
+ hint('Par exemple, « chat » et « pot » donnent « chapeau ». Écris le mot que tu entends sous chaque charade.')
  let items=[]
  d.forEach(([word,a,b,c,parts],i)=>{
   let group=el(box,'div','riddle')
