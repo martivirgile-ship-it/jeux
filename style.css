@@ -285,3 +285,9 @@ nav a{display:flex;align-items:center;min-height:44px;gap:4px}
 .reader:has(.carnet) .tools{position:static}
 .reader #play .carnet button.gardenCheck{padding:10px 20px;min-width:110px;min-height:44px}
 .reader #play .carnet .stage button{text-align:center}
+.reader #play .solo .stage button img{width:26px;height:26px;margin:0 auto 3px;display:block;border-radius:0}
+.reader #play .solo .stage input{width:10em;padding:7px 10px;background:white;color:#102952;border:none;border-bottom:1px solid #477ac2;font:18px Georgia,serif}
+.reader #play .solo .stage input:focus{outline:2px solid #204ea8}
+.reader #play .solo .apart{margin:18px auto 0;font:italic 16px/1.45 Georgia,serif}
+.reader #play .solo .stage button{min-height:44px}
+.reader #play .solo .stage button[aria-pressed=true] img{outline:1px solid white}
