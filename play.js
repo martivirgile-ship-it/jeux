@@ -449,7 +449,7 @@ function weekend(){
  })
 }
 function charades(){
- hint('Par exemple, « chat » et « pot » donnent « chapeau ». Écris le mot que tu entends sous chaque charade.')
+ hint('Par exemple, « scie » et « tronc » donnent « citron ». Écris le mot que tu entends sous chaque charade.')
  let items=[]
  d.forEach(([word,a,b,c,parts],i)=>{
   let group=el(box,'div','riddle')
