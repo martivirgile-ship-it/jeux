@@ -273,3 +273,15 @@ nav a{display:flex;align-items:center;min-height:44px;gap:4px}
 @media(max-width:600px){[data-id="30"] .stage button{font-size:13px;padding:4px 1px}}
 .reader .excursion button.gardenCheck{padding:10px 20px;min-height:44px}
 [data-id="34"] .excursion .codekey{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px;letter-spacing:2px}
+
+.reader:has(.carnet) .inside{max-width:680px;margin:auto}
+.carnet .releves{font:17px/1.45 Georgia,serif;color:#143562;margin-bottom:20px}
+.carnet .releves div{margin:5px 0}
+.carnet .fragments{display:flex;gap:12px;margin-bottom:16px;justify-content:center;text-align:center;color:#143562}
+.carnet .fragments>div{flex:1;max-width:132px}
+.carnet .zoomLot{aspect-ratio:1;background-repeat:no-repeat;outline:1px solid #aac1db;margin-bottom:5px}
+.reader .carnet .stage button{text-align:center}
+@media(max-width:680px){.reader .carnet .stage{flex-direction:column;align-items:stretch}.carnet .stage button{flex:1;font-size:15px}.carnet .fragments{gap:7px}}
+.reader:has(.carnet) .tools{position:static}
+.reader #play .carnet button.gardenCheck{padding:10px 20px;min-width:110px;min-height:44px}
+.reader #play .carnet .stage button{text-align:center}
